@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load agri_i18n %}
+
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/field.css' %}">
+<section class="panel remove-panel">
+  <h1>{% tr 'Remove' %} {{ device.device_name }}?</h1>
+  <p>{{ device.farm.name }} · {% if device.demo %}{% tr 'Simulation' %}{% else %}{% tr 'Live device' %}{% endif %} · {% if device.rover %}{% tr 'Rover' %}{% else %}{% tr 'Irrigation' %}{% endif %}</p>
+  <p>{% tr 'This permanently deletes this zone, its' %} {{ device.readings.count }} {% tr 'readings and all related alerts across every field it visited. Your farm and other zones will stay.' %}</p>
+  {% if not device.demo %}<p class="notice">{% tr 'Stop and disconnect the controller first. Removing this zone revokes its upload key. It cannot switch off a physical motor.' %}</p>{% endif %}
+  <p><a href="{% url 'iot:history' device.pk %}">{% tr 'Download CSV before removing' %}</a></p>
+  <form method="post" class="iot-actions">
+    {% csrf_token %}
+    <a class="button" href="{% url 'iot:monitor' %}#zone-{{ device.pk }}">{% tr 'Cancel' %}</a>
+    <button name="confirm" value="{{ device.device_id }}">{% tr 'Permanently remove zone' %}</button>
+  </form>
+</section>
+{% endblock %}

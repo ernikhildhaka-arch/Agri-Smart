@@ -1,1 +1,16 @@
-{% extends 'base.html' %}{% block content %}<section class="panel"><h1>Crop recommendation</h1><p class="muted">Use recent field and weather observations. Results are planning support, not agronomy advice.</p><form method="post" class="form-grid">{% include 'partials/form.html' with form=form submit='Get recommendation' %}</form></section>{% endblock %}
+{% extends 'base.html' %}
+{% load agri_i18n %}
+
+{% block content %}
+<section class="panel">
+<h1>{% tr 'Crop recommendation' %}</h1>
+<p>{% if soil_only %}<strong>{% tr 'Soil only' %}</strong> · <a href="{% querystring mode=None %}">{% tr 'Include weather and season' %}</a>
+{% else %}<strong>{% tr 'Soil, weather and season' %}</strong> · <a href="{% querystring mode='soil' %}">{% tr 'Use soil only' %}</a>{% endif %}</p>
+{% if soil_only %}<p class="notice">{% tr 'Soil-only predictions have limited accuracy. Check climate, season and water availability separately.' %}</p>{% endif %}
+{% if device %}<p class="notice">{{ device.device_name }} · {% if device.demo %}{% tr 'Simulated data' %}{% else %}{% tr 'ESP' %}{% endif %} ·
+{% if prefilled %}{% if device.rover %}{% tr 'Saved rover scan ·' %} {% endif %}{% tr 'Sample' %} {{ reading.timestamp|date:"d M Y H:i:s" }} {% tr 'IST. Check the prefilled values.' %}{% else %}{% tr 'No fresh reading. Enter measurements manually.' %}{% endif %}</p>{% endif %}
+{% if prefilled and reading.soil %}<p>{% tr 'Reported nutrient units ·' %} {{ reading.soil.npk_unit|default:"Unspecified"|local_text }}{% tr '. No unit conversion has been applied.' %}</p>{% endif %}
+<p class="muted">{% tr 'Use a calibrated multi-sensor probe or a soil test for N, P, K and pH. A moisture probe alone cannot measure them. This experimental model uses an unverified dataset. Confirm units and crop suitability with a local expert.' %}</p>
+<form method="post" class="form-grid">{% include 'partials/form.html' with form=form submit='Get recommendation' %}</form>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% load agri_i18n %}
+{% if plan %}
+<div class="fertility">
+  <h3>{{ plan.crop|local_text }} {% tr '· Fertilizer planning' %}</h3>
+  <p>{{ plan.advice|local_text }}</p>
+  {% for action in plan.actions %}<p>{{ action|local_sentence }}</p>{% endfor %}
+  <small>{% tr 'Check product, dose and timing against a local soil test and the crop stage.' %}
+    <a href="{{ plan.url }}" target="_blank" rel="noopener noreferrer">{% tr 'Agronomy reference ↗' %}</a>
+  </small>
+</div>
+{% endif %}

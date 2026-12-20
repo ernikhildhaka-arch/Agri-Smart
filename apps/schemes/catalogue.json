@@ -1,0 +1,1342 @@
+[
+  {
+    "reference": "pm-kisan",
+    "state": "",
+    "category": "Income",
+    "name": "PM-KISAN · Pradhan Mantri Kisan Samman Nidhi",
+    "benefits": "₹6,000 per year in three instalments for eligible families.",
+    "eligibility": "Landholding farmer families with cultivable land, subject to the official exclusions including certain professionals and income tax payers.",
+    "documents": "Aadhaar, linked mobile number, bank passbook and land record.",
+    "steps": "Choose New Farmer Registration, submit land and account details, complete e-KYC and track verification in Know Your Status.",
+    "hi": {
+      "name": "प्रधानमंत्री किसान सम्मान निधि",
+      "benefits": "पात्र परिवारों को साल में तीन किस्तों में ₹6,000।",
+      "eligibility": "खेती योग्य भूमि वाले किसान परिवार। कुछ पेशेवर और आयकरदाता सहित अपात्र श्रेणियाँ पोर्टल पर देखें।",
+      "documents": "आधार, उससे जुड़ा मोबाइल नंबर, बैंक पासबुक और भूमि का रिकॉर्ड।",
+      "steps": "नया किसान पंजीकरण चुनें, भूमि और खाते की जानकारी दें, ई-केवाईसी पूरी करें और अपनी स्थिति देखें।"
+    },
+    "official_url": "https://pmkisan.gov.in/",
+    "apply_url": "https://pmkisan.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "pmfby",
+    "state": "",
+    "category": "Insurance",
+    "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "benefits": "Insurance against covered crop losses.",
+    "eligibility": "Growers of a notified crop in a notified area and season, including tenants with accepted proof.",
+    "documents": "Aadhaar, bank details, crop and sowing declaration, land record or accepted tenancy evidence.",
+    "steps": "Check the season deadline. Enrol via Farmer Corner, a participating bank or Common Service Centre. Pay the premium and keep the receipt.",
+    "hi": {
+      "name": "प्रधानमंत्री फसल बीमा योजना",
+      "benefits": "बीमा में शामिल फसल नुकसान की भरपाई।",
+      "eligibility": "अधिसूचित क्षेत्र और मौसम में अधिसूचित फसल उगाने वाले किसान, मान्य प्रमाण वाले पट्टेदार भी।",
+      "documents": "आधार, बैंक विवरण, फसल और बुवाई की घोषणा, भूमि का रिकॉर्ड या मान्य पट्टा प्रमाण।",
+      "steps": "मौसम की समय सीमा देखें। किसान कॉर्नर, भागीदार बैंक या जन सेवा केंद्र से नामांकन करें। प्रीमियम भरकर रसीद रखें।"
+    },
+    "official_url": "https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf",
+    "apply_url": "https://pmfby.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "kcc",
+    "state": "",
+    "category": "Credit",
+    "name": "Kisan Credit Card (KCC)",
+    "benefits": "Working capital for cultivation and eligible allied activities.",
+    "eligibility": "Owner cultivators, tenants, sharecroppers and eligible farmer groups, subject to bank appraisal.",
+    "documents": "Identity and address proof, photos, cultivation or allied activity details and existing loan records.",
+    "steps": "Ask your bank or cooperative branch for a KCC form. Submit activity and land or tenancy details for assessment.",
+    "hi": {
+      "name": "किसान क्रेडिट कार्ड",
+      "benefits": "खेती और पात्र संबंधित कामों के लिए ऋण।",
+      "eligibility": "खुद खेती करने वाले मालिक, पट्टेदार, बटाईदार और पात्र किसान समूह। बैंक जाँच करता है।",
+      "documents": "पहचान और पते का प्रमाण, फोटो, खेती या संबंधित व्यवसाय का ब्योरा और मौजूदा ऋण का रिकॉर्ड।",
+      "steps": "बैंक या सहकारी शाखा से किसान क्रेडिट कार्ड का फ़ॉर्म लें। जाँच के लिए व्यवसाय और ज़मीन या पट्टे का विवरण दें।"
+    },
+    "official_url": "https://fasalrin.gov.in/eligibility",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "pm-kmy",
+    "state": "",
+    "category": "Income",
+    "name": "PM Kisan Maan Dhan Yojana",
+    "benefits": "Contributory pension of ₹3,000 a month after age 60.",
+    "eligibility": "Eligible small and marginal landholders aged 18–40 with up to two hectares, subject to pension and other exclusions.",
+    "documents": "Aadhaar, savings account passbook, mobile number and land details.",
+    "steps": "Visit a Common Service Centre, check exclusions and the age-based contribution, then authorise deductions if enrolling.",
+    "hi": {
+      "name": "प्रधानमंत्री किसान मानधन योजना",
+      "benefits": "अंशदान पर 60 वर्ष बाद ₹3,000 मासिक पेंशन।",
+      "eligibility": "18–40 वर्ष के पात्र लघु और सीमांत किसान जिनके पास अधिकतम दो हेक्टेयर भूमि है। अन्य पेंशन और अपात्रता के नियम देखें।",
+      "documents": "आधार, बचत खाते की पासबुक, मोबाइल नंबर और भूमि का ब्योरा।",
+      "steps": "जन सेवा केंद्र पर अपात्रता और उम्र के अनुसार अंशदान जाँचें। जुड़ने पर खाते से कटौती की अनुमति दें।"
+    },
+    "official_url": "https://pmkisan.gov.in/Documents/PM-KMY%20-%20FAQs.pdf",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "soil-health-card",
+    "state": "",
+    "category": "Inputs",
+    "name": "Soil Health Card",
+    "benefits": "Soil test results and nutrient recommendations for your plot.",
+    "eligibility": "Farmers seeking testing through the local soil sampling programme.",
+    "documents": "Mobile number, plot location, field history and details of crops grown.",
+    "steps": "Ask the agriculture office or soil lab for the sampling schedule. Follow collection instructions and obtain the card against your sample ID.",
+    "hi": {
+      "name": "मृदा स्वास्थ्य कार्ड",
+      "benefits": "खेत की मिट्टी की जाँच और पोषक तत्वों की सलाह।",
+      "eligibility": "स्थानीय मिट्टी जाँच कार्यक्रम से जुड़ने वाले किसान।",
+      "documents": "मोबाइल नंबर, खेत का स्थान, खेत का इतिहास और उगाई गई फसलों का ब्योरा।",
+      "steps": "कृषि कार्यालय या प्रयोगशाला से नमूना लेने की तारीख पूछें। निर्देश के अनुसार नमूना दें और नमूना संख्या से कार्ड लें।"
+    },
+    "official_url": "https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf#page=2",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "pm-kusum",
+    "state": "",
+    "category": "Irrigation",
+    "name": "PM-KUSUM · Solar pumps",
+    "benefits": "Support for solar irrigation pumps or solarisation of eligible existing pumps.",
+    "eligibility": "Farmers meeting state component rules for the water source, land and electricity connection.",
+    "documents": "Identity, bank and farm details, equipment quotation and applicable category certificate.",
+    "steps": "Check whether your state agency has a current allocation and application window. Use only the agency listed by the ministry.",
+    "hi": {
+      "name": "प्रधानमंत्री कुसुम योजना · सौर पंप",
+      "benefits": "सौर सिंचाई पंप या मौजूदा पात्र पंप को सौर ऊर्जा से चलाने में सहायता।",
+      "eligibility": "जल स्रोत, भूमि और बिजली कनेक्शन के राज्य के नियम पूरे करने वाले किसान।",
+      "documents": "पहचान, बैंक और खेत का ब्योरा, उपकरण का कोटेशन और लागू होने पर वर्ग प्रमाणपत्र।",
+      "steps": "राज्य की एजेंसी से मौजूदा आवंटन और आवेदन अवधि जाँचें। मंत्रालय की सूची वाली एजेंसी से ही आवेदन करें।"
+    },
+    "official_url": "https://mnre.gov.in/offerings/schemes-and-services/details/pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyaan-pm-kusum-kzM2IjMtQWa",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "pdmc",
+    "state": "",
+    "category": "Irrigation",
+    "name": "Per Drop More Crop (PDMC)",
+    "benefits": "Assistance for drip and sprinkler irrigation.",
+    "eligibility": "Cultivators meeting state land, water source and equipment conditions.",
+    "documents": "Identity, bank and farm details, equipment quotation and applicable category certificate.",
+    "steps": "Ask the horticulture or agriculture office for the current micro-irrigation application. Check approval requirements before installation.",
+    "hi": {
+      "name": "प्रति बूँद अधिक फसल",
+      "benefits": "ड्रिप और फव्वारा सिंचाई में सहायता।",
+      "eligibility": "भूमि, पानी के स्रोत और उपकरण की राज्य की शर्तें पूरी करने वाले किसान।",
+      "documents": "पहचान, बैंक और खेत का ब्योरा, उपकरण का कोटेशन और लागू होने पर वर्ग प्रमाणपत्र।",
+      "steps": "बागवानी या कृषि कार्यालय से सूक्ष्म सिंचाई आवेदन लें। स्थापना से पहले मंजूरी की शर्तें देखें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "smam",
+    "state": "",
+    "category": "Equipment",
+    "name": "Sub-Mission on Agricultural Mechanization (SMAM)",
+    "benefits": "Help buying approved machinery or setting up custom hiring facilities.",
+    "eligibility": "Farmers, groups or entrepreneurs under an active state component.",
+    "documents": "Identity, bank and farm details, equipment quotation and applicable category certificate.",
+    "steps": "Check the state machinery notice, register on the specified portal and seek approval before ordering equipment.",
+    "hi": {
+      "name": "कृषि मशीनीकरण उपमिशन",
+      "benefits": "स्वीकृत मशीनें खरीदने या किराया केंद्र खोलने में मदद।",
+      "eligibility": "राज्य के चालू घटक के अनुसार किसान, समूह या उद्यमी।",
+      "documents": "पहचान, बैंक और खेत का ब्योरा, उपकरण का कोटेशन और लागू होने पर वर्ग प्रमाणपत्र।",
+      "steps": "राज्य की कृषि यंत्र सूचना देखें, बताए गए पोर्टल पर पंजीकरण करें और खरीद से पहले मंजूरी लें।"
+    },
+    "official_url": "https://agrimachinery.nic.in/Index/index",
+    "apply_url": "https://agrimachinery.nic.in/Index/index",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "aif",
+    "state": "",
+    "category": "Credit",
+    "name": "Agriculture Infrastructure Fund (AIF)",
+    "benefits": "Financing support for eligible storage, processing and community assets.",
+    "eligibility": "Eligible farmers, producer organisations, cooperatives and agricultural entrepreneurs with viable projects.",
+    "documents": "Applicant ID, bank details, project report, cost estimates and site documents as applicable.",
+    "steps": "Confirm fresh loan intake, register as a beneficiary and submit the project report for lender appraisal.",
+    "hi": {
+      "name": "कृषि अवसंरचना कोष",
+      "benefits": "पात्र भंडारण, प्रसंस्करण और सामुदायिक सुविधाओं के लिए ऋण सहायता।",
+      "eligibility": "व्यवहार्य परियोजना वाले पात्र किसान, उत्पादक संगठन, सहकारी संस्थाएँ और कृषि उद्यमी।",
+      "documents": "पहचान, बैंक विवरण, परियोजना रिपोर्ट, लागत का अनुमान और लागू होने पर स्थल के कागज़।",
+      "steps": "नए ऋण आवेदन की उपलब्धता जाँचें, लाभार्थी पंजीकरण करें और बैंक को परियोजना रिपोर्ट दें।"
+    },
+    "official_url": "https://megcooperation.gov.in/miscellaneous/FAQs_Agriculture_Infrastructure_Fund.pdf#page=5",
+    "apply_url": "https://agriinfra.dac.gov.in/Home/BeneficiaryRegistration",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "enam",
+    "state": "",
+    "category": "Marketing",
+    "name": "National Agriculture Market (e-NAM) · ISAM",
+    "benefits": "Access to online trade at participating markets.",
+    "eligibility": "Farmers selling supported produce at participating mandis.",
+    "documents": "Government ID, mobile number and bank passbook or cancelled cheque.",
+    "steps": "Register as a farmer online or at the mandi gate. Confirm crop trading and payment details with the mandi.",
+    "hi": {
+      "name": "राष्ट्रीय कृषि बाज़ार · ई-नाम",
+      "benefits": "जुड़ी हुई मंडियों में ऑनलाइन व्यापार की सुविधा।",
+      "eligibility": "जुड़ी हुई मंडियों में सूचीबद्ध उपज बेचने वाले किसान।",
+      "documents": "सरकारी पहचान पत्र, मोबाइल नंबर और बैंक पासबुक या रद्द किया हुआ चेक।",
+      "steps": "ऑनलाइन या मंडी के प्रवेश द्वार पर किसान पंजीकरण करें। मंडी से फसल कारोबार और भुगतान की जानकारी लें।"
+    },
+    "official_url": "https://www.enam.gov.in/web/stakeholders-Involved/farmers",
+    "apply_url": "https://www.enam.gov.in/web/stakeholders-Involved/farmers",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "pm-aasha",
+    "state": "",
+    "category": "Marketing",
+    "name": "PM-AASHA · Price support",
+    "benefits": "Price support for notified commodities under approved procurement operations.",
+    "eligibility": "Growers in participating states with an announced crop, season and procurement centre.",
+    "documents": "Identity, bank details, plot and crop records, proof of sowing or tenancy where applicable.",
+    "steps": "Check the state procurement notice, register with the designated agency and take qualifying produce on your assigned date.",
+    "hi": {
+      "name": "प्रधानमंत्री अन्नदाता आय संरक्षण अभियान",
+      "benefits": "स्वीकृत खरीद में अधिसूचित उपज के लिए मूल्य सहायता।",
+      "eligibility": "भागीदार राज्य में घोषित फसल, मौसम और खरीद केंद्र के अंतर्गत आने वाले किसान।",
+      "documents": "पहचान, बैंक विवरण, खेत और फसल का रिकॉर्ड, लागू होने पर बुवाई या पट्टे का प्रमाण।",
+      "steps": "राज्य की खरीद सूचना देखें, तय एजेंसी में पंजीकरण करें और मिली तारीख पर मानक के अनुरूप उपज लाएँ।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246181&lang=1&reg=1",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "miss",
+    "state": "",
+    "category": "Credit",
+    "name": "Modified Interest Subvention Scheme (MISS)",
+    "benefits": "Reduced borrowing costs on qualifying short-term agricultural credit.",
+    "eligibility": "Eligible KCC borrowers under current bank limits and repayment conditions.",
+    "documents": "Identity and address proof, photos, cultivation or allied activity details and existing loan records.",
+    "steps": "Ask your lending branch to confirm the eligible amount, due date and timely repayment incentive.",
+    "hi": {
+      "name": "संशोधित ब्याज सहायता योजना",
+      "benefits": "पात्र अल्पकालीन कृषि ऋण पर ब्याज में राहत।",
+      "eligibility": "बैंक की ऋण सीमा और चुकौती शर्तों के अनुसार पात्र किसान क्रेडिट कार्ड धारक।",
+      "documents": "पहचान और पते का प्रमाण, फोटो, खेती या संबंधित व्यवसाय का ब्योरा और मौजूदा ऋण का रिकॉर्ड।",
+      "steps": "ऋण शाखा से पात्र राशि, देय तिथि और समय पर भुगतान की छूट पूछें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "rwbcis",
+    "state": "",
+    "category": "Insurance",
+    "name": "Restructured Weather Based Crop Insurance (RWBCIS)",
+    "benefits": "Cover linked to specified weather measurements.",
+    "eligibility": "Farmers with notified crops in areas covered by a state weather insurance notification.",
+    "documents": "Aadhaar, bank details, crop and sowing declaration, land record or accepted tenancy evidence.",
+    "steps": "Confirm the weather index, area and cut-off in the state notification. Enrol via the listed insurer or bank.",
+    "hi": {
+      "name": "पुनर्गठित मौसम आधारित फसल बीमा",
+      "benefits": "निर्धारित मौसम मापदंडों के आधार पर बीमा।",
+      "eligibility": "राज्य की मौसम बीमा अधिसूचना में शामिल क्षेत्र और फसल के किसान।",
+      "documents": "आधार, बैंक विवरण, फसल और बुवाई की घोषणा, भूमि का रिकॉर्ड या मान्य पट्टा प्रमाण।",
+      "steps": "राज्य सूचना में मौसम सूचकांक, क्षेत्र और अंतिम तिथि देखें। सूचीबद्ध बीमा कंपनी या बैंक से नामांकन करें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "https://pmfby.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "fpo",
+    "state": "",
+    "category": "Marketing",
+    "name": "Formation and Promotion of 10,000 Farmer Producer Organisations (FPOs)",
+    "benefits": "Support to organise producers and market together.",
+    "eligibility": "Producers in selected commodity clusters and qualifying producer organisations.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask the district agriculture office for the local implementing agency and membership route for your cluster.",
+    "hi": {
+      "name": "दस हज़ार किसान उत्पादक संगठनों का गठन और संवर्धन",
+      "benefits": "उत्पादकों को संगठित करने और मिलकर बिक्री करने में सहायता।",
+      "eligibility": "चयनित उत्पाद क्षेत्र के उत्पादक और पात्र किसान उत्पादक संगठन।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "ज़िला कृषि कार्यालय से स्थानीय कार्यकारी संस्था और अपने क्षेत्र के संगठन की सदस्यता की जानकारी लें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "drone-didi",
+    "state": "",
+    "category": "Equipment",
+    "name": "Namo Drone Didi",
+    "benefits": "Training and drones for agricultural rental services through selected groups.",
+    "eligibility": "Selected women’s self-help groups under the rural livelihoods mission.",
+    "documents": "Group registration, member list, bank details and proposed activity.",
+    "steps": "Contact the block livelihoods mission about group selection and training. This is a group selection process.",
+    "hi": {
+      "name": "नमो ड्रोन दीदी",
+      "benefits": "चयनित समूहों को कृषि किराया सेवाओं के लिए ड्रोन और प्रशिक्षण।",
+      "eligibility": "ग्रामीण आजीविका मिशन के चयनित महिला स्वयं सहायता समूह।",
+      "documents": "समूह का पंजीकरण, सदस्य सूची, बैंक विवरण और प्रस्तावित काम का ब्योरा।",
+      "steps": "समूह चयन और प्रशिक्षण के लिए खंड आजीविका मिशन से मिलें। चयन समूह के स्तर पर होता है।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "agrisure",
+    "state": "",
+    "category": "Credit",
+    "name": "AgriSURE · Agri start-up fund",
+    "benefits": "Investment support for agricultural and rural innovations.",
+    "eligibility": "Eligible start-ups and investment funds meeting the fund manager’s criteria.",
+    "documents": "Applicant ID, bank details, project report, cost estimates and site documents as applicable.",
+    "steps": "Request current investment criteria from NABVENTURES and prepare a business proposal for screening.",
+    "hi": {
+      "name": "एग्रीश्योर · कृषि स्टार्टअप कोष",
+      "benefits": "कृषि और ग्रामीण नवाचार में निवेश सहायता।",
+      "eligibility": "कोष प्रबंधक के मानदंड पूरे करने वाले स्टार्टअप और निवेश कोष।",
+      "documents": "पहचान, बैंक विवरण, परियोजना रिपोर्ट, लागत का अनुमान और लागू होने पर स्थल के कागज़।",
+      "steps": "नैबवेंचर्स से मौजूदा निवेश मानदंड पूछें और मूल्यांकन के लिए व्यवसाय प्रस्ताव तैयार करें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222808&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "digital-agriculture",
+    "state": "",
+    "category": "Services",
+    "name": "Digital Agriculture Mission · Farmer Registry",
+    "benefits": "Farmer identification for participating digital services.",
+    "eligibility": "Farmers covered by the state registry rollout and verification process.",
+    "documents": "Aadhaar, linked mobile number, bank passbook and land record.",
+    "steps": "Check the state Farmer Registry portal or local enrolment camp. Verify your records and save the acknowledgement.",
+    "hi": {
+      "name": "डिजिटल कृषि मिशन · किसान रजिस्ट्री",
+      "benefits": "जुड़ी हुई डिजिटल सेवाओं के लिए किसान पहचान।",
+      "eligibility": "राज्य में चल रही पंजीकरण और सत्यापन प्रक्रिया में शामिल किसान।",
+      "documents": "आधार, उससे जुड़ा मोबाइल नंबर, बैंक पासबुक और भूमि का रिकॉर्ड।",
+      "steps": "राज्य किसान रजिस्ट्री पोर्टल या स्थानीय शिविर में रिकॉर्ड जाँचें और पावती रखें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222808&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "nm-nf",
+    "state": "",
+    "category": "Inputs",
+    "name": "National Mission on Natural Farming (NMNF)",
+    "benefits": "Practical training and support for natural farming.",
+    "eligibility": "Farmers willing to participate in selected natural farming clusters.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask the agriculture extension officer for the nearest participating cluster and training schedule.",
+    "hi": {
+      "name": "राष्ट्रीय प्राकृतिक खेती मिशन",
+      "benefits": "प्राकृतिक खेती का व्यावहारिक प्रशिक्षण और सहयोग।",
+      "eligibility": "चयनित क्षेत्र में प्राकृतिक खेती अपनाने के इच्छुक किसान।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "कृषि प्रसार अधिकारी से नज़दीकी समूह और प्रशिक्षण की तारीख पूछें।"
+    },
+    "official_url": "https://www.manage.gov.in/nf/NMNF-Guidelines.pdf#page=14",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "pkvy",
+    "state": "",
+    "category": "Inputs",
+    "name": "Paramparagat Krishi Vikas Yojana (PKVY)",
+    "benefits": "Cluster support for organic production and certification.",
+    "eligibility": "Farmers joining approved organic groups and following certification rules.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Contact the district organic farming coordinator to join a group and register the plot for conversion.",
+    "hi": {
+      "name": "परंपरागत कृषि विकास योजना",
+      "benefits": "समूह में जैविक उत्पादन और प्रमाणीकरण में मदद।",
+      "eligibility": "स्वीकृत जैविक समूह में शामिल होकर प्रमाणीकरण के नियम मानने वाले किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "ज़िला जैविक खेती समन्वयक से मिलकर समूह में जुड़ें और बदलाव के लिए खेत दर्ज कराएँ।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "nlm",
+    "state": "",
+    "category": "Livestock",
+    "name": "National Livestock Mission (NLM)",
+    "benefits": "Enterprise support for eligible poultry, sheep, goat, pig or fodder projects.",
+    "eligibility": "Applicants meeting the chosen livestock component’s unit size, land and financing rules.",
+    "documents": "Applicant ID, bank details, project report, cost estimates and site documents as applicable.",
+    "steps": "Choose the enterprise component and submit a project proposal through the department’s application route.",
+    "hi": {
+      "name": "राष्ट्रीय पशुधन मिशन",
+      "benefits": "पात्र मुर्गी, भेड़, बकरी, सूअर पालन या चारा परियोजनाओं में सहायता।",
+      "eligibility": "चुने गए घटक के इकाई आकार, भूमि और वित्त नियम पूरे करने वाले आवेदक।",
+      "documents": "पहचान, बैंक विवरण, परियोजना रिपोर्ट, लागत का अनुमान और लागू होने पर स्थल के कागज़।",
+      "steps": "उद्यम का घटक चुनें और विभाग की आवेदन प्रक्रिया से परियोजना प्रस्ताव दें।"
+    },
+    "official_url": "https://dahd.gov.in/sites/default/files/2026-01/NLM-03-01-2025.pdf#page=1",
+    "apply_url": "https://monitor.dahd.gov.in/national-livestock-mission",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "pm-mkssy",
+    "state": "",
+    "category": "Livestock",
+    "name": "PM Matsya Kisan Samridhi Sah-Yojana",
+    "benefits": "Registration and support for fisheries enterprises and workers.",
+    "eligibility": "Fishers, fish farmers, workers or fisheries enterprises eligible under a listed component.",
+    "documents": "Government ID, mobile number and bank passbook or cancelled cheque.",
+    "steps": "Register on the National Fisheries Digital Platform and check the service-specific requirements.",
+    "hi": {
+      "name": "प्रधानमंत्री मत्स्य किसान समृद्धि सह-योजना",
+      "benefits": "मत्स्य उद्यमों और कामगारों के लिए पंजीकरण और सहायता।",
+      "eligibility": "सूचीबद्ध घटक के पात्र मछुआरे, मत्स्य पालक, कामगार या उद्यम।",
+      "documents": "सरकारी पहचान पत्र, मोबाइल नंबर और बैंक पासबुक या रद्द किया हुआ चेक।",
+      "steps": "राष्ट्रीय मत्स्य डिजिटल मंच पर पंजीकरण करके संबंधित सेवा की शर्तें जाँचें।"
+    },
+    "official_url": "https://nfdp.dof.gov.in/nfdp/index.html",
+    "apply_url": "https://nfdp.dof.gov.in/nfdp/index.html",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "hr-hort",
+    "state": "Haryana",
+    "category": "Inputs",
+    "name": "Haryana horticulture subsidies",
+    "benefits": "Assistance for listed horticulture activities.",
+    "eligibility": "Registered growers meeting the crop and component rules.",
+    "documents": "Aadhaar, linked mobile number, bank passbook and land record.",
+    "steps": "Register the crop on Meri Fasal Mera Byora, then select the current horticulture component on HortNet.",
+    "hi": {
+      "name": "हरियाणा बागवानी अनुदान",
+      "benefits": "सूचीबद्ध बागवानी गतिविधियों पर सहायता।",
+      "eligibility": "फसल और घटक के नियम पूरे करने वाले पंजीकृत किसान।",
+      "documents": "आधार, उससे जुड़ा मोबाइल नंबर, बैंक पासबुक और भूमि का रिकॉर्ड।",
+      "steps": "मेरी फसल मेरा ब्योरा पर फसल दर्ज करें। फिर बागवानी पोर्टल पर चालू घटक चुनें।"
+    },
+    "official_url": "https://prms.prharyana.gov.in/press-release/7628",
+    "apply_url": "https://hortnet.hortharyana.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "mh-drip",
+    "state": "Maharashtra",
+    "category": "Irrigation",
+    "name": "MahaDBT · Micro irrigation",
+    "benefits": "Drip and sprinkler installation subsidy.",
+    "eligibility": "Eligible farmers with agricultural land and a suitable water source.",
+    "documents": "Farmer ID, Aadhaar, 7/12 extract, 8A, bank details and system estimate.",
+    "steps": "Sign in with Farmer ID. Select micro irrigation, wait for pre-sanction and follow the invoice and inspection process.",
+    "hi": {
+      "name": "महाडीबीटी · सूक्ष्म सिंचाई",
+      "benefits": "ड्रिप और फव्वारा प्रणाली लगाने का अनुदान।",
+      "eligibility": "खेती की ज़मीन और उपयुक्त जल स्रोत वाले पात्र किसान।",
+      "documents": "किसान पहचान संख्या, आधार, सातबारा, ८अ, बैंक विवरण और प्रणाली की अनुमानित लागत।",
+      "steps": "किसान पहचान से प्रवेश करें। सूक्ष्म सिंचाई चुनें, पूर्व मंजूरी लें और बिल व निरीक्षण की प्रक्रिया पूरी करें।"
+    },
+    "official_url": "https://mahadbt.maharashtra.gov.in/Farmer/SchemeData/SchemeData?str=E9DDFA703C38E51AC7B56240D6D84F28",
+    "apply_url": "https://mahadbt.maharashtra.gov.in/Farmer",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "raj-pond",
+    "state": "Rajasthan",
+    "category": "Irrigation",
+    "name": "Farm pond subsidy · Raj Kisan",
+    "benefits": "Help building a rainwater storage pond.",
+    "eligibility": "Farmers meeting the plot size and ownership conditions for the notified pond type.",
+    "documents": "Jan Aadhaar, bank details, Jamabandi up to six months old and Khasra map.",
+    "steps": "Use Raj Kisan Sathi or an e-Mitra centre. Submit plot documents and wait for approval before construction.",
+    "hi": {
+      "name": "खेत तलाई अनुदान · राज किसान",
+      "benefits": "वर्षा जल संग्रह के लिए खेत तलाई बनाने में सहायता।",
+      "eligibility": "चुनी गई तलाई के लिए रकबे और स्वामित्व की शर्तें पूरी करने वाले किसान।",
+      "documents": "जन आधार, बैंक विवरण, अधिकतम छह माह पुरानी जमाबंदी और खसरा नक्शा।",
+      "steps": "राज किसान साथी या ई-मित्र केंद्र से खेत के कागज़ जमा करें। निर्माण से पहले मंजूरी लें।"
+    },
+    "official_url": "https://social.rajasthan.gov.in/press-release/945/141168",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "mp-kalyan",
+    "state": "Madhya Pradesh",
+    "category": "Income",
+    "name": "Mukhyamantri Kisan Kalyan Yojana",
+    "benefits": "State income support in instalments.",
+    "eligibility": "Farmers meeting the state’s PM-KISAN based eligibility rules.",
+    "documents": "Aadhaar, linked mobile number, bank passbook and land record.",
+    "steps": "Contact the patwari for inclusion and land verification. Check the record through the revenue office.",
+    "hi": {
+      "name": "मुख्यमंत्री किसान कल्याण योजना",
+      "benefits": "किस्तों में राज्य की आय सहायता।",
+      "eligibility": "राज्य के प्रधानमंत्री किसान सम्मान निधि आधारित नियमों में पात्र किसान।",
+      "documents": "आधार, उससे जुड़ा मोबाइल नंबर, बैंक पासबुक और भूमि का रिकॉर्ड।",
+      "steps": "नाम जोड़ने और ज़मीन की जाँच के लिए पटवारी से मिलें। राजस्व कार्यालय में रिकॉर्ड जाँचें।"
+    },
+    "official_url": "https://cmhelpline.mp.gov.in/KnowYourEntitleDetail.aspx?Schemeid=606&pointvalue=606&status=BySchemeID",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "br-storage",
+    "state": "Bihar",
+    "category": "Credit",
+    "name": "Bihar DBT · Warehouse construction",
+    "benefits": "Support for farm storage under notified calls.",
+    "eligibility": "Registered farmers meeting the current site and storage capacity rules.",
+    "documents": "Applicant ID, bank details, project report, cost estimates and site documents as applicable.",
+    "steps": "Complete farmer registration, then open the warehouse notice on the agriculture DBT portal for the application and deadlines.",
+    "hi": {
+      "name": "बिहार प्रत्यक्ष लाभ अंतरण · गोदाम निर्माण",
+      "benefits": "घोषित आवेदन अवधि में कृषि भंडारण के लिए सहायता।",
+      "eligibility": "मौजूदा स्थल और भंडारण क्षमता के नियम पूरे करने वाले पंजीकृत किसान।",
+      "documents": "पहचान, बैंक विवरण, परियोजना रिपोर्ट, लागत का अनुमान और लागू होने पर स्थल के कागज़।",
+      "steps": "किसान पंजीकरण करें। फिर कृषि पोर्टल पर गोदाम निर्माण की सूचना में आवेदन और समय सीमा देखें।"
+    },
+    "official_url": "https://dbtagriculture.bihar.gov.in/",
+    "apply_url": "https://dbtagriculture.bihar.gov.in/RegFarmer/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "od-cm",
+    "state": "Odisha",
+    "category": "Income",
+    "name": "CM KISAN Odisha",
+    "benefits": "Farm input or livelihood support by household category.",
+    "eligibility": "Eligible small and marginal farmers or landless agricultural households under state rules.",
+    "documents": "Aadhaar, mobile, bank details and land record or applicable job card for landless households.",
+    "steps": "Check the household category, register through the CM KISAN portal and track the verification status.",
+    "hi": {
+      "name": "मुख्यमंत्री किसान ओडिशा",
+      "benefits": "परिवार की श्रेणी के अनुसार खेती या आजीविका सहायता।",
+      "eligibility": "राज्य के पात्र लघु और सीमांत किसान या भूमिहीन कृषि परिवार।",
+      "documents": "आधार, मोबाइल, बैंक विवरण और भूमि का रिकॉर्ड या भूमिहीन परिवार के लिए लागू जॉब कार्ड।",
+      "steps": "परिवार की श्रेणी जाँचकर मुख्यमंत्री किसान पोर्टल पर पंजीकरण करें और सत्यापन की स्थिति देखें।"
+    },
+    "official_url": "https://cmkisan.odisha.gov.in/pdf/SOP-for-CM-KISAN.pdf#page=3",
+    "apply_url": "https://cmkisan.odisha.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "wb-bandhu",
+    "state": "West Bengal",
+    "category": "Income",
+    "name": "Krishak Bandhu",
+    "benefits": "Financial support for cultivation.",
+    "eligibility": "Cultivators with recorded land rights, patta or recorded sharecropper status.",
+    "documents": "Voter ID, bank details and current land record, patta or recorded sharecropping right.",
+    "steps": "Submit the form and land evidence at the local agriculture office or designated outreach camp.",
+    "hi": {
+      "name": "कृषक बंधु",
+      "benefits": "खेती के लिए आर्थिक सहायता।",
+      "eligibility": "दर्ज भूमि अधिकार, पट्टा या दर्ज बटाईदारी वाले किसान।",
+      "documents": "मतदाता पहचान पत्र, बैंक विवरण और मौजूदा भूमि रिकॉर्ड, पट्टा या दर्ज बटाईदारी अधिकार।",
+      "steps": "स्थानीय कृषि कार्यालय या तय शिविर में फ़ॉर्म और भूमि प्रमाण दें।"
+    },
+    "official_url": "https://www.wb.gov.in/duare_sarkar/Krishak_Bandhu.pdf#page=1",
+    "apply_url": "https://krishakbandhu.wb.gov.in/about_kb",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "ts-rythu",
+    "state": "Telangana",
+    "category": "Income",
+    "name": "Rythu Bharosa",
+    "benefits": "Investment assistance for crop cultivation.",
+    "eligibility": "Farmers with eligible cultivable land under current state verification rules.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Check your land entry and payment status with the local agriculture officer. Request corrections where needed.",
+    "hi": {
+      "name": "रायथु भरोसा",
+      "benefits": "फसल उगाने के खर्च में सहायता।",
+      "eligibility": "राज्य की जाँच में पात्र खेती योग्य भूमि वाले किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "स्थानीय कृषि अधिकारी से ज़मीन का रिकॉर्ड और भुगतान जाँचें। ज़रूरत हो तो सुधार कराएँ।"
+    },
+    "official_url": "https://mulugu.telangana.gov.in/scheme/rythu-bharosa-agriculture-support/",
+    "apply_url": "https://rythubharosa.telangana.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "ap-annadata",
+    "state": "Andhra Pradesh",
+    "category": "Income",
+    "name": "Annadatha Sukhibhava · PM-KISAN",
+    "benefits": "Joint state and central income support.",
+    "eligibility": "Eligible families owning cultivable land and eligible forest rights cultivators.",
+    "documents": "Aadhaar, linked mobile number, bank passbook and land record.",
+    "steps": "Ask your local farmer service centre to verify the beneficiary record, land and e-KYC.",
+    "hi": {
+      "name": "अन्नदाता सुखीभव · प्रधानमंत्री किसान",
+      "benefits": "राज्य और केंद्र से संयुक्त आय सहायता।",
+      "eligibility": "खेती योग्य ज़मीन वाले पात्र परिवार और पात्र वन अधिकार किसान।",
+      "documents": "आधार, उससे जुड़ा मोबाइल नंबर, बैंक पासबुक और भूमि का रिकॉर्ड।",
+      "steps": "स्थानीय किसान सेवा केंद्र में लाभार्थी रिकॉर्ड, भूमि और ई-केवाईसी जाँचें।"
+    },
+    "official_url": "https://tirupati.ap.gov.in/agriculture/",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "kl-insurance",
+    "state": "Kerala",
+    "category": "Insurance",
+    "name": "Kerala crop insurance · Ashraya",
+    "benefits": "Insurance for covered crops.",
+    "eligibility": "Registered farmers growing a crop covered by the state policy.",
+    "documents": "Identity, bank details, plot and crop records, proof of sowing or tenancy where applicable.",
+    "steps": "Register on Ashraya, select crop insurance and confirm the premium and reporting deadline with Krishi Bhavan.",
+    "hi": {
+      "name": "केरल फसल बीमा · आश्रय",
+      "benefits": "शामिल फसलों का बीमा।",
+      "eligibility": "राज्य की बीमा सूची की फसल उगाने वाले पंजीकृत किसान।",
+      "documents": "पहचान, बैंक विवरण, खेत और फसल का रिकॉर्ड, लागू होने पर बुवाई या पट्टे का प्रमाण।",
+      "steps": "आश्रय पर पंजीकरण करके फसल बीमा चुनें। कृषि भवन से प्रीमियम और सूचना की अंतिम तिथि पूछें।"
+    },
+    "official_url": "https://ashraya.kerala.gov.in/",
+    "apply_url": "https://ashraya.kerala.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "tn-hort",
+    "state": "Tamil Nadu",
+    "category": "Inputs",
+    "name": "Tamil Nadu horticulture subsidy",
+    "benefits": "Assistance under listed horticulture components.",
+    "eligibility": "Growers meeting the selected crop, area and district rules.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Choose Horticulture Subsidy Registration in e-Sevai and submit the requested plot and crop details.",
+    "hi": {
+      "name": "तमिलनाडु बागवानी अनुदान",
+      "benefits": "सूचीबद्ध बागवानी घटकों में सहायता।",
+      "eligibility": "चुनी गई फसल, रकबे और ज़िले के नियम पूरे करने वाले किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "ई-सेवा में बागवानी अनुदान पंजीकरण चुनकर खेत और फसल का विवरण दें।"
+    },
+    "official_url": "https://www.tnagrisnet.tn.gov.in/esevai/",
+    "apply_url": "https://www.tnagrisnet.tn.gov.in/esevai/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "ka-hiring",
+    "state": "Karnataka",
+    "category": "Equipment",
+    "name": "Farm machinery custom hiring centres",
+    "benefits": "Access to farm machinery on rent.",
+    "eligibility": "Farmers in the service area of a participating centre.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask the local agriculture office for the nearest centre. Confirm the machine, rental rate and booking date.",
+    "hi": {
+      "name": "कृषि यंत्र किराया केंद्र",
+      "benefits": "किराये पर कृषि यंत्र की सुविधा।",
+      "eligibility": "भागीदार केंद्र के सेवा क्षेत्र के किसान।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "कृषि कार्यालय से नज़दीकी केंद्र का पता लें। मशीन, किराया और बुकिंग तारीख तय करें।"
+    },
+    "official_url": "https://sujala3lri.karnataka.gov.in/MenuItem.aspx?type=farmmachinery",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "hp-fence",
+    "state": "Himachal Pradesh",
+    "category": "Equipment",
+    "name": "Mukhyamantri Krishi Utpadan Sanrakshan Yojana · Solar fencing",
+    "benefits": "Support for crop protection through solar fencing.",
+    "eligibility": "Growers with plots meeting current fencing rules.",
+    "documents": "Identity, bank and farm details, equipment quotation and applicable category certificate.",
+    "steps": "Submit a fencing request through the agriculture department and arrange the required site inspection.",
+    "hi": {
+      "name": "मुख्यमंत्री कृषि उत्पादन संरक्षण योजना · सौर बाड़",
+      "benefits": "सौर बाड़ से फसल सुरक्षा में सहायता।",
+      "eligibility": "मौजूदा बाड़ नियमों के अनुरूप खेत वाले किसान।",
+      "documents": "पहचान, बैंक और खेत का ब्योरा, उपकरण का कोटेशन और लागू होने पर वर्ग प्रमाणपत्र।",
+      "steps": "कृषि विभाग में बाड़ का आवेदन दें और ज़रूरी स्थल निरीक्षण कराएँ।"
+    },
+    "official_url": "https://agriculture.hp.gov.in/en/our-scheme/mukhya-mantri-krishi-utpadan-sanrakshan-yojna/",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "assam-tractor",
+    "state": "Assam",
+    "category": "Equipment",
+    "name": "CMSGUY · Tractor distribution",
+    "benefits": "Tractor units for selected village groups.",
+    "eligibility": "Groups of 8–10 adults from the same village meeting the current selection rules.",
+    "documents": "Group registration, member list, bank details and proposed activity.",
+    "steps": "Confirm a current call at the district office and submit the group form and joint account details.",
+    "hi": {
+      "name": "मुख्यमंत्री समग्र ग्राम्य उन्नयन योजना · ट्रैक्टर वितरण",
+      "benefits": "चयनित ग्राम समूहों के लिए ट्रैक्टर।",
+      "eligibility": "चयन नियम पूरे करने वाले एक गाँव के 8–10 वयस्कों के समूह।",
+      "documents": "समूह का पंजीकरण, सदस्य सूची, बैंक विवरण और प्रस्तावित काम का ब्योरा।",
+      "steps": "ज़िला कार्यालय से मौजूदा आवेदन की पुष्टि करके समूह फ़ॉर्म और संयुक्त खाते का विवरण दें।"
+    },
+    "official_url": "https://mmscmsguy.assam.gov.in/sites/default/files/swf_utility_folder/departments/mmscmsguy_webcomindia_org_oid_2/this_comm/revised-guidelines.pdf#page=2",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "cg-unnati",
+    "state": "Chhattisgarh",
+    "category": "Income",
+    "name": "Krishi Unnati Yojana",
+    "benefits": "Assistance linked to qualifying paddy sales.",
+    "eligibility": "Registered farmers selling eligible paddy through the procurement system.",
+    "documents": "Identity, bank details, plot and crop records, proof of sowing or tenancy where applicable.",
+    "steps": "Register through the Integrated Farmer Portal and verify procurement receipts and bank details.",
+    "hi": {
+      "name": "कृषि उन्नति योजना",
+      "benefits": "पात्र धान बिक्री पर सहायता।",
+      "eligibility": "खरीद व्यवस्था में पात्र धान बेचने वाले पंजीकृत किसान।",
+      "documents": "पहचान, बैंक विवरण, खेत और फसल का रिकॉर्ड, लागू होने पर बुवाई या पट्टे का प्रमाण।",
+      "steps": "एकीकृत किसान पोर्टल पर पंजीकरण करके खरीद रसीद और बैंक विवरण जाँचें।"
+    },
+    "official_url": "https://division-surguja.cg.gov.in/scheme/krishi-unnati-yojana/",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "ga-card",
+    "state": "Goa",
+    "category": "Services",
+    "name": "Goa Krishi Card",
+    "benefits": "Farmer identification for departmental schemes.",
+    "eligibility": "Cultivators meeting state registration and land documentation rules.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Request the current Krishi Card form and document list from the zonal agriculture office.",
+    "hi": {
+      "name": "गोवा कृषि कार्ड",
+      "benefits": "विभागीय योजनाओं के लिए किसान पहचान।",
+      "eligibility": "राज्य पंजीकरण और भूमि प्रमाण के नियम पूरे करने वाले किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "क्षेत्रीय कृषि कार्यालय से कृषि कार्ड का नया फ़ॉर्म और कागज़ों की सूची लें।"
+    },
+    "official_url": "https://agri.goa.gov.in/Upload/Citizen%20Charter%202025-26.pdf#page=2",
+    "apply_url": "https://agri.goa.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "jh-rahat",
+    "state": "Jharkhand",
+    "category": "Insurance",
+    "name": "Jharkhand Rajya Fasal Rahat Yojana",
+    "benefits": "Relief for assessed crop loss under state rules.",
+    "eligibility": "Farmers in a notified season and location meeting the loss criteria.",
+    "documents": "Identity, bank details, plot and crop records, proof of sowing or tenancy where applicable.",
+    "steps": "Check the active season, choose the farmer type on the registration page and submit crop details for verification.",
+    "hi": {
+      "name": "झारखंड राज्य फसल राहत योजना",
+      "benefits": "राज्य के नियमों के तहत आकलित फसल नुकसान में राहत।",
+      "eligibility": "अधिसूचित मौसम और क्षेत्र के किसान जिनका नुकसान मानदंड पूरा करता है।",
+      "documents": "पहचान, बैंक विवरण, खेत और फसल का रिकॉर्ड, लागू होने पर बुवाई या पट्टे का प्रमाण।",
+      "steps": "मौसम जाँचें, पंजीकरण पृष्ठ पर किसान का प्रकार चुनें और सत्यापन के लिए फसल विवरण दें।"
+    },
+    "official_url": "https://jrfry.jharkhand.gov.in/register?culture=en",
+    "apply_url": "https://jrfry.jharkhand.gov.in/register?culture=en",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "gj-phone",
+    "state": "Gujarat",
+    "category": "Equipment",
+    "name": "Smartphone purchase assistance for farmers",
+    "benefits": "One-time assistance for an eligible smartphone purchase.",
+    "eligibility": "Qualifying Gujarat landholding farmers who have not used the benefit before.",
+    "documents": "Farmer and land details, bank information, smartphone invoice and device identifiers as requested.",
+    "steps": "Check the current iKhedut window and approval sequence before buying. Submit the required purchase proof.",
+    "hi": {
+      "name": "किसानों को स्मार्टफ़ोन खरीद सहायता",
+      "benefits": "पात्र स्मार्टफ़ोन की खरीद पर एक बार सहायता।",
+      "eligibility": "गुजरात के पात्र भूमिधारक किसान जिन्होंने पहले यह लाभ नहीं लिया।",
+      "documents": "किसान और भूमि का विवरण, बैंक जानकारी, फ़ोन का बिल और माँगी गई उपकरण पहचान संख्या।",
+      "steps": "खरीद से पहले आई-खेडूत पर आवेदन अवधि और मंजूरी का क्रम जाँचें। खरीद का प्रमाण दें।"
+    },
+    "official_url": "https://www.myscheme.gov.in/schemes/sapsf",
+    "apply_url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "nfsnm",
+    "state": "",
+    "category": "Inputs",
+    "name": "National Food Security and Nutrition Mission",
+    "benefits": "Seed, demonstrations and training for food crops.",
+    "eligibility": "Growers of covered crops in selected districts.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask your block agriculture office about the crop list, seed stock and distribution dates. Register your plot for the current season.",
+    "hi": {
+      "name": "राष्ट्रीय खाद्य एवं पोषण सुरक्षा मिशन",
+      "benefits": "खाद्य फसलों के बीज, प्रदर्शन और प्रशिक्षण।",
+      "eligibility": "चयनित ज़िलों में शामिल फसलों के उत्पादक।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "खंड कृषि कार्यालय से फसल सूची, बीज भंडार और वितरण तिथि पूछें। चालू मौसम के लिए खेत दर्ज कराएँ।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "nmeo-op",
+    "state": "",
+    "category": "Inputs",
+    "name": "National Mission on Edible Oils · Oil Palm",
+    "benefits": "Oil palm planting and maintenance support.",
+    "eligibility": "Growers in suitable approved areas with required water and land.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Contact the district horticulture office for the current component form and request site approval before planting or construction.",
+    "hi": {
+      "name": "राष्ट्रीय खाद्य तेल मिशन · ऑयल पाम",
+      "benefits": "ऑयल पाम लगाने और रखरखाव में सहायता।",
+      "eligibility": "मंजूर क्षेत्र में आवश्यक जल और भूमि वाले किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "ज़िला बागवानी कार्यालय से घटक का फ़ॉर्म लें और रोपण या निर्माण से पहले स्थल की मंजूरी माँगें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "nmeo-os",
+    "state": "",
+    "category": "Inputs",
+    "name": "National Mission on Edible Oils · Oilseeds",
+    "benefits": "Improved oilseed varieties and crop demonstrations.",
+    "eligibility": "Oilseed growers in participating clusters.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask your block agriculture office about the crop list, seed stock and distribution dates. Register your plot for the current season.",
+    "hi": {
+      "name": "राष्ट्रीय खाद्य तेल मिशन · तिलहन",
+      "benefits": "तिलहन की उन्नत किस्में और फसल प्रदर्शन।",
+      "eligibility": "भागीदार क्षेत्रों के तिलहन किसान।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "खंड कृषि कार्यालय से फसल सूची, बीज भंडार और वितरण तिथि पूछें। चालू मौसम के लिए खेत दर्ज कराएँ।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "rad",
+    "state": "",
+    "category": "Inputs",
+    "name": "Rainfed Area Development",
+    "benefits": "Integrated farming support in rainfed areas.",
+    "eligibility": "Farmers in selected rainfed clusters.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Check village coverage and current intake with the block agriculture officer. Submit the component form and plot details there.",
+    "hi": {
+      "name": "वर्षा आधारित क्षेत्र विकास",
+      "benefits": "वर्षा आधारित क्षेत्रों में एकीकृत खेती की मदद।",
+      "eligibility": "चयनित वर्षा आधारित क्षेत्र के किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "खंड कृषि अधिकारी से गाँव और आवेदन अवधि की पुष्टि करें। वहीं घटक का फ़ॉर्म और खेत का विवरण दें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "agroforestry",
+    "state": "",
+    "category": "Inputs",
+    "name": "Agroforestry",
+    "benefits": "Tree planting alongside agriculture.",
+    "eligibility": "Farmers in approved areas growing eligible tree species.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Check village coverage and current intake with the block agriculture officer. Submit the component form and plot details there.",
+    "hi": {
+      "name": "कृषि वानिकी",
+      "benefits": "खेत में फसल के साथ पेड़ लगाने में सहायता।",
+      "eligibility": "मंजूर क्षेत्र में पात्र वृक्ष प्रजातियाँ लगाने वाले किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "खंड कृषि अधिकारी से गाँव और आवेदन अवधि की पुष्टि करें। वहीं घटक का फ़ॉर्म और खेत का विवरण दें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "cdp",
+    "state": "",
+    "category": "Inputs",
+    "name": "Crop Diversification Programme",
+    "benefits": "Support for switching to alternative crops.",
+    "eligibility": "Growers in notified locations switching from specified crops.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Check village coverage and current intake with the block agriculture officer. Submit the component form and plot details there.",
+    "hi": {
+      "name": "फसल विविधीकरण कार्यक्रम",
+      "benefits": "वैकल्पिक फसलें अपनाने में सहायता।",
+      "eligibility": "अधिसूचित स्थानों में निर्धारित फसल बदलने वाले किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "खंड कृषि अधिकारी से गाँव और आवेदन अवधि की पुष्टि करें। वहीं घटक का फ़ॉर्म और खेत का विवरण दें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "smae",
+    "state": "",
+    "category": "Services",
+    "name": "Sub-Mission on Agricultural Extension · ATMA",
+    "benefits": "Training, visits and demonstrations.",
+    "eligibility": "Farmers selected for local extension activities.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask your agriculture extension officer for the next local training or demonstration and register your interest.",
+    "hi": {
+      "name": "कृषि प्रसार उपमिशन · आत्मा",
+      "benefits": "प्रशिक्षण, भ्रमण और प्रदर्शन।",
+      "eligibility": "स्थानीय प्रसार गतिविधियों के चयनित किसान।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "कृषि प्रसार अधिकारी से आगामी स्थानीय प्रशिक्षण या प्रदर्शन की तारीख पूछें और नाम लिखाएँ।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "smsp",
+    "state": "",
+    "category": "Inputs",
+    "name": "Sub-Mission on Seeds and Planting Material",
+    "benefits": "Quality seed production and distribution.",
+    "eligibility": "Growers meeting local seed programme conditions.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask your block agriculture office about the crop list, seed stock and distribution dates. Register your plot for the current season.",
+    "hi": {
+      "name": "बीज और रोपण सामग्री उपमिशन",
+      "benefits": "गुणवत्तापूर्ण बीज का उत्पादन और वितरण।",
+      "eligibility": "स्थानीय बीज कार्यक्रम की शर्तें पूरी करने वाले किसान।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "खंड कृषि कार्यालय से फसल सूची, बीज भंडार और वितरण तिथि पूछें। चालू मौसम के लिए खेत दर्ज कराएँ।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "midh",
+    "state": "",
+    "category": "Inputs",
+    "name": "Mission for Integrated Development of Horticulture",
+    "benefits": "Support for orchards, nurseries and protected cultivation.",
+    "eligibility": "Growers with eligible crops, area and project type.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Contact the district horticulture office for the current component form and request site approval before planting or construction.",
+    "hi": {
+      "name": "एकीकृत बागवानी विकास मिशन",
+      "benefits": "बगीचे, नर्सरी और संरक्षित खेती में सहायता।",
+      "eligibility": "पात्र फसल, रकबा और परियोजना वाले बागवान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "ज़िला बागवानी कार्यालय से घटक का फ़ॉर्म लें और रोपण या निर्माण से पहले स्थल की मंजूरी माँगें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "nbm",
+    "state": "",
+    "category": "Inputs",
+    "name": "National Bamboo Mission",
+    "benefits": "Bamboo cultivation and value addition.",
+    "eligibility": "Growers or enterprises with eligible bamboo projects.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Contact the district horticulture office for the current component form and request site approval before planting or construction.",
+    "hi": {
+      "name": "राष्ट्रीय बाँस मिशन",
+      "benefits": "बाँस उत्पादन और प्रसंस्करण में मदद।",
+      "eligibility": "पात्र बाँस परियोजना वाले किसान या उद्यम।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "ज़िला बागवानी कार्यालय से घटक का फ़ॉर्म लें और रोपण या निर्माण से पहले स्थल की मंजूरी माँगें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "nbhm",
+    "state": "",
+    "category": "Livestock",
+    "name": "National Beekeeping and Honey Mission",
+    "benefits": "Beekeeping skills and honey infrastructure.",
+    "eligibility": "Beekeepers, groups or institutions under approved activities.",
+    "documents": "Applicant ID, bank details, project report, cost estimates and site documents as applicable.",
+    "steps": "Ask the horticulture office or National Bee Board for the relevant training or project call. Submit the requested proposal.",
+    "hi": {
+      "name": "राष्ट्रीय मधुमक्खी पालन और शहद मिशन",
+      "benefits": "मधुमक्खी पालन कौशल और शहद उत्पादन की सुविधाएँ।",
+      "eligibility": "स्वीकृत गतिविधियों से जुड़े मधुमक्खी पालक, समूह या संस्थाएँ।",
+      "documents": "पहचान, बैंक विवरण, परियोजना रिपोर्ट, लागत का अनुमान और लागू होने पर स्थल के कागज़।",
+      "steps": "बागवानी कार्यालय या राष्ट्रीय मधुमक्खी बोर्ड से प्रशिक्षण या परियोजना सूचना लें। माँगा गया प्रस्ताव दें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296203&lang=1&reg=3",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "up-millet",
+    "state": "Uttar Pradesh",
+    "category": "Inputs",
+    "name": "Uttar Pradesh millets promotion programme",
+    "benefits": "Millet seed kits, demonstrations and training.",
+    "eligibility": "Farmers growing supported millets under district allocations.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask your block agriculture office about the crop list, seed stock and distribution dates. Register your plot for the current season.",
+    "hi": {
+      "name": "उत्तर प्रदेश मिलेट्स पुनरोद्धार कार्यक्रम",
+      "benefits": "श्री अन्न बीज किट, प्रदर्शन और प्रशिक्षण।",
+      "eligibility": "ज़िला आवंटन के तहत सूचीबद्ध मोटे अनाज उगाने वाले किसान।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "खंड कृषि कार्यालय से फसल सूची, बीज भंडार और वितरण तिथि पूछें। चालू मौसम के लिए खेत दर्ज कराएँ।"
+    },
+    "official_url": "https://agridarshan.up.gov.in/assets/pdf/Krishi%20Aur%20Pashupalan_January_2025.pdf#page=28",
+    "apply_url": "https://agridarshan.up.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "pb-crm",
+    "state": "Punjab",
+    "category": "Equipment",
+    "name": "Crop residue management machinery",
+    "benefits": "Support for machinery to manage stubble.",
+    "eligibility": "Farmers and groups covered by a current machinery notice.",
+    "documents": "Identity, bank and farm details, equipment quotation and applicable category certificate.",
+    "steps": "Get the current list of approved machines and the submission route from the district agriculture office. Confirm approval before purchase.",
+    "hi": {
+      "name": "फसल अवशेष प्रबंधन यंत्र",
+      "benefits": "पराली प्रबंधन यंत्रों पर सहायता।",
+      "eligibility": "चालू यंत्र सूचना में शामिल किसान और समूह।",
+      "documents": "पहचान, बैंक और खेत का ब्योरा, उपकरण का कोटेशन और लागू होने पर वर्ग प्रमाणपत्र।",
+      "steps": "ज़िला कृषि कार्यालय से मंजूर यंत्रों की सूची और आवेदन का तरीका लें। खरीद से पहले मंजूरी जाँचें।"
+    },
+    "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2112397&lang=2&reg=48",
+    "apply_url": "https://punjab.gov.in/government/departments/department-of-agriculture/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "uk-smam",
+    "state": "Uttarakhand",
+    "category": "Equipment",
+    "name": "Uttarakhand farm mechanisation",
+    "benefits": "Support for approved agricultural equipment.",
+    "eligibility": "Growers or groups under current state machinery rules.",
+    "documents": "Identity, bank and farm details, equipment quotation and applicable category certificate.",
+    "steps": "Get the current list of approved machines and the submission route from the district agriculture office. Confirm approval before purchase.",
+    "hi": {
+      "name": "उत्तराखंड कृषि मशीनीकरण",
+      "benefits": "स्वीकृत कृषि यंत्रों में सहायता।",
+      "eligibility": "राज्य के यंत्र नियमों में पात्र किसान या समूह।",
+      "documents": "पहचान, बैंक और खेत का ब्योरा, उपकरण का कोटेशन और लागू होने पर वर्ग प्रमाणपत्र।",
+      "steps": "ज़िला कृषि कार्यालय से मंजूर यंत्रों की सूची और आवेदन का तरीका लें। खरीद से पहले मंजूरी जाँचें।"
+    },
+    "official_url": "https://agriculture.uk.gov.in/scheme/sub-mission-on-agriculture-mechanization-smam/",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "ar-ank",
+    "state": "Arunachal Pradesh",
+    "category": "Credit",
+    "name": "Atma Nirbhar Krishi Yojana",
+    "benefits": "Support for approved agricultural investments.",
+    "eligibility": "Farmers with eligible agricultural projects.",
+    "documents": "Applicant ID, bank details, project report, cost estimates and site documents as applicable.",
+    "steps": "Check current project categories with the district office. Submit the proposal and confirm financing terms with the designated bank.",
+    "hi": {
+      "name": "आत्मनिर्भर कृषि योजना",
+      "benefits": "मंजूर कृषि निवेश पर सहायता।",
+      "eligibility": "पात्र कृषि परियोजना वाले किसान।",
+      "documents": "पहचान, बैंक विवरण, परियोजना रिपोर्ट, लागत का अनुमान और लागू होने पर स्थल के कागज़।",
+      "steps": "ज़िला कार्यालय से परियोजना की चालू श्रेणियाँ जाँचें। प्रस्ताव देकर तय बैंक से ऋण की शर्तें पूछें।"
+    },
+    "official_url": "https://agri.arunachal.gov.in/atmanirbhar_yojana/",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "mn-cmflss",
+    "state": "Manipur",
+    "category": "Credit",
+    "name": "Chief Minister’s Farmers Livelihood Support Scheme",
+    "benefits": "Support for farm livelihoods and village organisations.",
+    "eligibility": "Eligible producer groups or assetless tenants under the relevant component.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Check village coverage and current intake with the block agriculture officer. Submit the component form and plot details there.",
+    "hi": {
+      "name": "मुख्यमंत्री किसान आजीविका सहायता योजना",
+      "benefits": "कृषि आजीविका और ग्राम संगठनों को सहायता।",
+      "eligibility": "संबंधित घटक के पात्र उत्पादक समूह या संपत्तिहीन पट्टेदार।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "खंड कृषि अधिकारी से गाँव और आवेदन अवधि की पुष्टि करें। वहीं घटक का फ़ॉर्म और खेत का विवरण दें।"
+    },
+    "official_url": "https://manipur.gov.in/wp-content/uploads/2024/07/cmflss.pdf#page=4",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "ml-seeds",
+    "state": "Meghalaya",
+    "category": "Inputs",
+    "name": "Seed Farms",
+    "benefits": "Quality seeds at subsidised prices.",
+    "eligibility": "Farmers requesting seed available through state seed farms.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Submit a plain-paper application to the block agriculture officer. Confirm availability and collection dates.",
+    "hi": {
+      "name": "बीज फ़ार्म",
+      "benefits": "अनुदानित मूल्य पर गुणवत्तापूर्ण बीज।",
+      "eligibility": "राज्य बीज फ़ार्म से उपलब्ध बीज चाहने वाले किसान।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "खंड कृषि अधिकारी को सादे कागज़ पर आवेदन दें। उपलब्धता और बीज लेने की तारीख पूछें।"
+    },
+    "official_url": "https://megagriculture.gov.in/PUBLIC/schemes_ShowSchemesA.aspx?schid=73",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "mz-bana",
+    "state": "Mizoram",
+    "category": "Credit",
+    "name": "Bana Kaih",
+    "benefits": "Support for approved enterprises and agricultural activities.",
+    "eligibility": "Growers or entrepreneurs qualifying under the announced component.",
+    "documents": "Applicant ID, bank details, project report, cost estimates and site documents as applicable.",
+    "steps": "Check current project categories with the district office. Submit the proposal and confirm financing terms with the designated bank.",
+    "hi": {
+      "name": "बाना काइह",
+      "benefits": "मंजूर उद्यमों और कृषि गतिविधियों में सहायता।",
+      "eligibility": "घोषित घटक के पात्र किसान या उद्यमी।",
+      "documents": "पहचान, बैंक विवरण, परियोजना रिपोर्ट, लागत का अनुमान और लागू होने पर स्थल के कागज़।",
+      "steps": "ज़िला कार्यालय से परियोजना की चालू श्रेणियाँ जाँचें। प्रस्ताव देकर तय बैंक से ऋण की शर्तें पूछें।"
+    },
+    "official_url": "https://dipr.mizoram.gov.in/post/bana-kaih-30-launched-by-chief-minister-pu-lalduhoma",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "tr-hort",
+    "state": "Tripura",
+    "category": "Inputs",
+    "name": "Tripura horticulture development · MIDH",
+    "benefits": "Support for eligible horticultural crops.",
+    "eligibility": "Growers in approved district horticulture activities.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Contact the district horticulture office for the current component form and request site approval before planting or construction.",
+    "hi": {
+      "name": "त्रिपुरा बागवानी विकास मिशन",
+      "benefits": "पात्र बागवानी फसलों में सहायता।",
+      "eligibility": "मंजूर ज़िला बागवानी गतिविधियों में शामिल किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "ज़िला बागवानी कार्यालय से घटक का फ़ॉर्म लें और रोपण या निर्माण से पहले स्थल की मंजूरी माँगें।"
+    },
+    "official_url": "https://horti.tripura.gov.in/sites/default/files/2023-09/Write%20up%20-%201_0.pdf#page=1",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "jk-hadp",
+    "state": "Jammu and Kashmir",
+    "category": "Services",
+    "name": "Holistic Agriculture Development Programme",
+    "benefits": "Agricultural projects and farmer services.",
+    "eligibility": "Applicants meeting the selected project’s conditions.",
+    "documents": "Applicant ID, bank details, project report, cost estimates and site documents as applicable.",
+    "steps": "Register on Kisan Sathi, choose a project and upload the documents listed for it.",
+    "hi": {
+      "name": "समग्र कृषि विकास कार्यक्रम",
+      "benefits": "कृषि परियोजनाएँ और किसान सेवाएँ।",
+      "eligibility": "चुनी गई परियोजना की शर्तें पूरी करने वाले आवेदक।",
+      "documents": "पहचान, बैंक विवरण, परियोजना रिपोर्ट, लागत का अनुमान और लागू होने पर स्थल के कागज़।",
+      "steps": "किसान साथी पर पंजीकरण करके परियोजना चुनें और उसकी सूची के कागज़ अपलोड करें।"
+    },
+    "official_url": "https://hadp.jk.gov.in/",
+    "apply_url": "https://hadp.jk.gov.in/",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "an-drip",
+    "state": "Andaman and Nicobar Islands",
+    "category": "Irrigation",
+    "name": "Micro irrigation assistance",
+    "benefits": "Help with efficient irrigation equipment.",
+    "eligibility": "Island cultivators meeting the selected service rules.",
+    "documents": "Identity, bank and farm details, equipment quotation and applicable category certificate.",
+    "steps": "Open agriculture e-services, choose micro irrigation and confirm inspection and purchase rules with your local office.",
+    "hi": {
+      "name": "सूक्ष्म सिंचाई सहायता",
+      "benefits": "पानी बचाने वाले सिंचाई यंत्रों में मदद।",
+      "eligibility": "चुनी गई सेवा के पात्र द्वीपवासी किसान।",
+      "documents": "पहचान, बैंक और खेत का ब्योरा, उपकरण का कोटेशन और लागू होने पर वर्ग प्रमाणपत्र।",
+      "steps": "कृषि ई-सेवाओं में सूक्ष्म सिंचाई चुनें और स्थानीय कार्यालय से निरीक्षण और खरीद के नियम पूछें।"
+    },
+    "official_url": "https://agri.andamannicobar.gov.in/eservices.php",
+    "apply_url": "https://agri.andamannicobar.gov.in/eservices.php",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "ld-coconut",
+    "state": "Lakshadweep",
+    "category": "Inputs",
+    "name": "Coconut Development Programme",
+    "benefits": "Farm inputs for coconut cultivation.",
+    "eligibility": "Coconut growers in the programme area.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Check village coverage and current intake with the block agriculture officer. Submit the component form and plot details there.",
+    "hi": {
+      "name": "नारियल विकास कार्यक्रम",
+      "benefits": "नारियल की खेती के लिए सामग्री।",
+      "eligibility": "कार्यक्रम क्षेत्र के नारियल उत्पादक।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "खंड कृषि अधिकारी से गाँव और आवेदन अवधि की पुष्टि करें। वहीं घटक का फ़ॉर्म और खेत का विवरण दें।"
+    },
+    "official_url": "https://lakshadweep.gov.in/departments-new/department-of-agriculture/",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "py-paddy",
+    "state": "Puducherry",
+    "category": "Inputs",
+    "name": "Paddy back-end subsidy",
+    "benefits": "Support for eligible paddy cultivation.",
+    "eligibility": "Registered farmers meeting current paddy subsidy conditions.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Check village coverage and current intake with the block agriculture officer. Submit the component form and plot details there.",
+    "hi": {
+      "name": "धान की खेती पर बाद में मिलने वाला अनुदान",
+      "benefits": "पात्र धान की खेती पर सहायता।",
+      "eligibility": "धान अनुदान के मौजूदा नियम पूरे करने वाले पंजीकृत किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "खंड कृषि अधिकारी से गाँव और आवेदन अवधि की पुष्टि करें। वहीं घटक का फ़ॉर्म और खेत का विवरण दें।"
+    },
+    "official_url": "https://dit.py.gov.in/e-district",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "dl-advisory",
+    "state": "Delhi",
+    "category": "Services",
+    "name": "Farm advisory and integrated agricultural development",
+    "benefits": "Extension education and agricultural inputs.",
+    "eligibility": "Growers selected under local extension activities.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask your agriculture extension officer for the next local training or demonstration and register your interest.",
+    "hi": {
+      "name": "कृषि सलाह और एकीकृत कृषि विकास",
+      "benefits": "कृषि प्रशिक्षण और खेती की सामग्री।",
+      "eligibility": "स्थानीय प्रसार गतिविधियों के लिए चयनित किसान।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "कृषि प्रसार अधिकारी से आगामी स्थानीय प्रशिक्षण या प्रदर्शन की तारीख पूछें और नाम लिखाएँ।"
+    },
+    "official_url": "https://delhiplanning.delhi.gov.in/sites/default/files/2026-04/chapter_2_to_6.pdf#page=11",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "movcd-ne",
+    "state": "North East",
+    "category": "Inputs",
+    "name": "Mission Organic Value Chain Development for North Eastern Region",
+    "benefits": "Organic production, certification and marketing in the North East.",
+    "eligibility": "Growers joining eligible organic clusters in the eight North Eastern states.",
+    "documents": "Identity, mobile number, bank details and land or cultivation record.",
+    "steps": "Ask the state organic mission about joining a participating producer group. Register your plot for certification.",
+    "hi": {
+      "name": "पूर्वोत्तर जैविक मूल्य शृंखला विकास मिशन",
+      "benefits": "पूर्वोत्तर में जैविक उत्पादन, प्रमाणीकरण और बिक्री।",
+      "eligibility": "पूर्वोत्तर के आठ राज्यों में पात्र जैविक समूहों से जुड़ने वाले किसान।",
+      "documents": "पहचान, मोबाइल नंबर, बैंक विवरण और भूमि या खेती का प्रमाण।",
+      "steps": "राज्य जैविक मिशन से उत्पादक समूह की सदस्यता पूछें। प्रमाणीकरण के लिए खेत दर्ज कराएँ।"
+    },
+    "official_url": "https://agriculture.nagaland.gov.in/movcd/",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "ch-wheat",
+    "state": "Chandigarh",
+    "category": "Inputs",
+    "name": "Chandigarh Rabi wheat seed subsidy",
+    "benefits": "Improved wheat seed at a subsidised price during Rabi.",
+    "eligibility": "Local wheat growers covered by the department’s seasonal distribution.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask the Chandigarh Agriculture Department about the Rabi distribution dates, varieties and collection point.",
+    "hi": {
+      "name": "चंडीगढ़ रबी गेहूँ बीज अनुदान",
+      "benefits": "रबी में अनुदानित दाम पर गेहूँ का उन्नत बीज।",
+      "eligibility": "विभाग के मौसमी वितरण में शामिल स्थानीय गेहूँ उत्पादक।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "चंडीगढ़ कृषि विभाग से रबी बीज वितरण की तारीख, किस्म और वितरण केंद्र पूछें।"
+    },
+    "official_url": "https://chandigarh.gov.in/agriculture",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "dd-hiring",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "category": "Equipment",
+    "name": "Daman farm equipment rental service",
+    "benefits": "Access to tractors, implements and water pumps on hire.",
+    "eligibility": "Farmers in the Daman district service area, subject to availability.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Contact the district panchayat for the rental request form, current charges and equipment schedule.",
+    "hi": {
+      "name": "दमन कृषि यंत्र किराया सेवा",
+      "benefits": "ट्रैक्टर, खेती के औज़ार और पानी के पंप किराये पर लेने की सुविधा।",
+      "eligibility": "दमन ज़िले के सेवा क्षेत्र के किसान, यंत्र की उपलब्धता के अनुसार।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "किराया आवेदन, दर और यंत्र की उपलब्धता के लिए ज़िला पंचायत से संपर्क करें।"
+    },
+    "official_url": "https://forests.ddd.gov.in/assets/Form-data/agriculturedept.pdf#page=2",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  },
+  {
+    "reference": "ladakh-greenhouse",
+    "state": "Ladakh",
+    "category": "Equipment",
+    "name": "Ladakh Greenhouse Scheme",
+    "benefits": "Greenhouse support for protected cultivation.",
+    "eligibility": "Farmers meeting the district’s site and beneficiary selection rules.",
+    "documents": "Name, contact details, village, crop and area under cultivation.",
+    "steps": "Ask the district agriculture office or a Khet Bachao Abhiyan camp for the current form. Confirm plot inspection and cost sharing before construction.",
+    "hi": {
+      "name": "लद्दाख ग्रीनहाउस योजना",
+      "benefits": "संरक्षित खेती के लिए ग्रीनहाउस सहायता।",
+      "eligibility": "ज़िले के स्थल और लाभार्थी चयन नियम पूरे करने वाले किसान।",
+      "documents": "नाम, संपर्क, गाँव, फसल और खेती का रकबा।",
+      "steps": "ज़िला कृषि कार्यालय या खेत बचाओ अभियान शिविर से मौजूदा फ़ॉर्म लें। निर्माण से पहले खेत की जाँच और खर्च में अपनी हिस्सेदारी की पुष्टि करें।"
+    },
+    "official_url": "https://ladakh.gov.in/farmers-training-camp-and-pm-kisan-saturation-drive-held-at-faroona/",
+    "apply_url": "",
+    "verified_at": "2026-12-20"
+  }
+]

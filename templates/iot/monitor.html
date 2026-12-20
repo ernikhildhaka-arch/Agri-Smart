@@ -1,1 +1,111 @@
-{% extends 'base.html' %}{% block content %}<section class="panel"><h1>IoT water monitoring</h1><p class="notice">Each sensor is compared with the current crop on its own farm. Demo buttons create clearly marked simulated readings only.</p>{% for card in device_cards %}<article class="iot-card"><div class="title-row"><div><h2>{{ card.device.device_name }} <span class="tag">{{ card.device.status }}</span></h2><p>{{ card.device.farm.name }} · Crop: {{ card.device.farm.current_crop|default:'Not set' }} · Target moisture: {{ card.range.0 }}–{{ card.range.1 }}%</p></div></div>{% if card.latest %}<div class="iot-metrics"><span><b>{{ card.latest.soil_moisture|default:'—' }}%</b>Soil moisture</span><span><b>{{ card.latest.water_level|default:'—' }}%</b>Water level</span><span><b>{{ card.latest.temperature|default:'—' }}°C</b>Temperature</span><span><b>{{ card.latest.humidity|default:'—' }}%</b>Humidity</span></div>{% if card.latest.simulated %}<span class="tag">Simulated data</span>{% endif %}{% endif %}{% for alert in card.alerts %}<p class="iot-alert {{ alert.severity }}"><b>{{ alert.get_severity_display }} water alert:</b> {{ alert.message }}</p>{% endfor %}<form method="post" action="{% url 'iot:simulate' card.device.pk %}" class="iot-actions">{% csrf_token %}<button name="mode" value="normal">Demo normal</button><button name="mode" value="low">Demo low water</button><button name="mode" value="high">Demo excess water</button></form></article>{% empty %}<p>Add a farm and register a device through Django Admin for now. Future ESP32/API readings automatically use the same crop-aware alert service.</p>{% endfor %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% load agri_i18n %}
+
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/field.css' %}">
+<div class="title-row"><h1>{% tr 'Field monitoring' %}</h1><a href="{% url 'iot:monitor' %}">{% tr 'Refresh readings ↻' %}</a></div>
+<p class="muted">{% tr 'Readings refresh every 15 seconds while this page is visible. Simulations use example measurements.' %}</p>
+<div class="iot-actions notification-actions">
+  <button id="notify-toggle" type="button" hidden>{% tr 'Enable browser alerts' %}</button>
+  <small id="notify-state" role="status">{% tr 'Alerts appear on this page.' %}</small>
+</div>
+{% if farms %}
+<details class="panel" {% if not device_cards %}open{% endif %}>
+<summary>{% tr 'Add a field sensor or rover' %}</summary>
+<form method="post" action="{% url 'iot:register' %}" class="form-grid">
+{% csrf_token %}
+<label>{% tr 'Farm' %}<select name="farm">{% for farm in farms %}<option value="{{ farm.pk }}">{{ farm.name }}</option>{% endfor %}</select></label>
+<label>{% tr 'Zone name' %}<input required maxlength="100" name="name" placeholder="{% tr 'Sugarcane · North row' %}"></label>
+<label>{% tr 'Device' %}<select name="mode">
+<option value="demo">{% tr 'Demo · Irrigation' %}</option><option value="demo-rover">{% tr 'Demo · Four-plant rover' %}</option>
+<option value="live">{% tr 'ESP · Irrigation' %}</option><option value="live-rover">{% tr 'ESP · Four-plant rover' %}</option>
+</select></label><button class="primary">{% tr 'Add device' %}</button>
+</form></details>
+{% else %}<section class="panel"><p>{% tr 'Add your farm and current crop first.' %}</p><a class="button primary" href="{% url 'land:add' %}">{% tr 'Add farm' %}</a></section>{% endif %}
+<div id="zones">
+{% for card in device_cards %}{% with d=card.device r=card.latest %}
+<article class="zone" id="zone-{{ d.pk }}" data-field="{{ d.farm.name }}" data-demo="{{ d.demo|yesno:'true,false' }}">
+<div class="title-row"><h2>{{ d.device_name }}</h2>
+<span class="tag {% if card.stale %}quiet{% endif %}">{% if d.demo %}{% tr 'Simulation' %}{% elif not r %}{% tr 'Waiting for ESP' %}{% elif card.stale %}{% tr 'Last known · check connection' %}{% else %}{% tr 'Receiving data' %}{% endif %}</span></div>
+<p><strong>{{ d.farm.name }}</strong> · {% if d.gps_mode %}{% tr 'GPS matching enabled' %}{% else %}{% tr 'Assigned field' %}{% endif %} {% tr '· Planted crop' %} <b>{{ d.farm.current_crop|default:"Crop unset"|local_text }}</b> {% tr '(farm profile) · Example moisture range' %} {{ card.range.0 }}–{{ card.range.1 }}%</p>
+<details class="placement">
+<summary>{% tr 'Change field or location settings' %}</summary>
+<form method="post" action="{% url 'iot:placement' d.pk %}" class="iot-actions">
+{% csrf_token %}
+<label>{% tr 'Field' %}<select name="farm">{% for farm in farms %}<option value="{{ farm.pk }}" {% if d.farm_id == farm.pk %}selected{% endif %}>{{ farm.name }} · {{ farm.current_crop|default:"Crop unset"|local_text }}</option>{% endfor %}</select></label>
+{% if not d.demo %}<label><input type="checkbox" name="gps" {% if d.gps_mode %}checked{% endif %}> {% tr 'Match each upload by GPS' %}</label>{% endif %}
+<button>{% tr 'Save field settings' %}</button></form>
+<p>{% tr 'Stop the controller before moving it. Field changes do not update the ESP relay settings. The chart shows this field only. CSV includes previous fields.' %}</p>
+{% if not d.demo %}<p>{% tr 'GPS mode requires a position in every upload and a unique match within your mapped fields. Set the centre and radius under' %} <a href="{% url 'land:edit' d.farm.pk %}">{% tr 'My Farm' %}</a>. {% if d.rover %}{% tr 'Leave GPS off for the standard rover sketch.' %}{% else %}{% tr 'Enable GPS here only when FieldNode has USE_GPS set to 1. Portable GPS mode keeps the pump disabled.' %}{% endif %}</p>{% endif %}
+</details>
+<div class="zone-tools"><small>{% if r %}{% tr 'Last sample ·' %} {{ r.timestamp|date:"d M Y, H:i:s" }} {% tr 'IST ·' %} {% endif %}<a href="{% url 'iot:history' d.pk %}">{% tr 'Download CSV' %}</a></small>
+{% if site_language == 'hi' %}<small><a href="{% url 'iot:history' d.pk %}?format=raw">मशीन के लिए मूल सीएसवी</a></small>{% endif %}
+<a class="remove-zone" href="{% url 'iot:remove' d.pk %}" aria-label="{% tr 'Remove zone' %} {{ d.device_name }}">{% tr 'Remove zone' %}</a></div>
+<div class="field-alerts" aria-live="polite">
+{% for a in card.alerts %}<div class="notice" data-alert="{{ a.pk }}"><span>{{ a.message|local_sentence }}</span>
+{% if a.topic == 'insect' %}<form method="post" action="{% url 'iot:acknowledge' a.pk %}">{% csrf_token %}<button>{% tr 'Acknowledge observation' %}</button></form>{% endif %}</div>{% endfor %}
+</div>
+{% if d.rover %}
+{% if d.demo %}<form method="post" action="{% url 'iot:simulate' d.pk %}" class="iot-actions">{% csrf_token %}<button>{% tr 'Scan next 4 plants · Demo' %}</button></form>{% endif %}
+<p class="muted">{% tr 'Latest 12 stops · “—” means unmeasured. Movement and unexpected flow apply to the whole stop. Inspect flags in person.' %}</p>
+{% for reading, rows in card.scans %}
+<details data-stop="{{ reading.pk }}" {% if forloop.first %}open{% endif %}>
+<summary>{% tr 'Row' %} {{ reading.scan.row }} {% tr '· Stop' %} {{ reading.scan.batch }} · {{ reading.timestamp|date:"d M H:i:s" }}
+{% if reading.scan.movement %} {% tr '· Movement detected' %}{% endif %}{% if reading.scan.flow %} {% tr '· Possible leak' %}{% endif %}</summary>
+<p>{% tr 'Movement ·' %} {{ reading.scan.movement|yesno:"Detected,Clear,—"|local_text }} {% tr '&nbsp; Unexpected flow ·' %} {{ reading.scan.flow|yesno:"Check for leak,Clear,—"|local_text }}</p>
+<div class="plants">{% for number, moisture, status, plant in rows %}
+<div class="plant {% if plant.health == 'Needs inspection' or plant.insect and plant.insect != 'none' %}flag{% endif %}">
+<strong>{% tr 'Plant' %} {{ number }}</strong><br><b>{{ plant.health|local_text }}</b><br>
+{% if moisture != None %}{{ moisture }}% · {{ status|local_text }}{% else %}{% tr 'Moisture · —' %}{% endif %}<br>
+{% tr 'Insects ·' %} {{ plant.insect_label|default:"—"|local_text }}<br>
+{% tr 'Standing water ·' %} {{ plant.wet|yesno:"Yes,No,—"|local_text }}<br>
+{% tr 'Pest ·' %} {{ plant.pest|yesno:"Check,Clear,—"|local_text }}{% if plant.pest_manual %} {% tr '(manual)' %}{% endif %}<br>
+{% tr 'Disease ·' %} {{ plant.disease|yesno:"Check,Clear,—"|local_text }}{% if plant.disease_manual %} {% tr '(manual)' %}{% endif %}
+{% if plant.screen %}<br>{% tr 'Photo suggestion ·' %} {{ plant.screen.label|local_text }} ({{ plant.screen.score }}{% tr '% model score). Verify visually.' %}{% endif %}
+{% if moisture != None %}<br><a href="{% url 'crop:create' %}?device={{ d.pk }}&amp;scan={{ reading.pk }}&amp;plant={{ forloop.counter0 }}">{% tr 'Use moisture' %}</a>{% endif %}
+</div>{% endfor %}</div>
+{% if leaf_ready %}
+<form method="post" enctype="multipart/form-data" action="{% url 'iot:leaf' reading.pk %}" class="iot-actions">{% csrf_token %}
+<select name="index" aria-label="{% tr 'Plant for photo' %}">{% for number, moisture, status, plant in rows %}<option value="{{ forloop.counter0 }}">{% tr 'Plant' %} {{ number }}</option>{% endfor %}</select>
+<input type="file" name="photo" accept="image/jpeg,image/png" required aria-label="{% tr 'Leaf photograph' %}">
+<button>{% tr 'Screen leaf · Experimental' %}</button></form>
+{% else %}<small>{% tr 'Leaf photo screening unavailable · No trained leaf model.' %}</small>{% endif %}
+{% if not d.demo %}<form method="post" action="{% url 'iot:review' reading.pk %}" class="iot-actions">{% csrf_token %}
+<select name="index" aria-label="{% tr 'Plant' %}">{% for number, moisture, status, plant in rows %}<option value="{{ forloop.counter0 }}">{% tr 'Plant' %} {{ number }}</option>{% endfor %}</select>
+<select name="flag" aria-label="{% tr 'Visual observation' %}"><option value="pest">{% tr 'Pest' %}</option><option value="disease">{% tr 'Disease' %}</option>
+<option value="bee">{% tr 'Bee' %}</option><option value="swarm">{% tr 'Swarm' %}</option><option value="wasp">{% tr 'Wasp' %}</option><option value="hornet">{% tr 'Hornet' %}</option><option value="danger">{% tr 'Potential hazard' %}</option><option value="unknown">{% tr 'Unidentified insect' %}</option></select>
+<select name="value" aria-label="{% tr 'Finding' %}"><option value="yes">{% tr 'Suspected' %}</option><option value="no">{% tr 'Clear' %}</option></select>
+<button>{% tr 'Save visual check' %}</button></form>{% endif %}
+</details>
+{% empty %}<p>{% tr 'No scan yet.' %}</p>{% endfor %}
+{% else %}
+<div class="iot-metrics">
+<span><b>{{ r.soil_moisture|floatformat:"-1"|default:"—" }}{% if r.soil_moisture != None %}%{% endif %}</b>{% tr 'Soil moisture' %}</span>
+<span><b>{{ r.water_level|floatformat:"-1"|default:"—" }}{% if r.water_level != None %}%{% endif %}</b>{% tr 'Field probe level' %}</span>
+<span><b data-pump>{% if card.stale or not r %}{% tr 'Unknown' %}{% else %}{{ r.pump_on|yesno:"ON,OFF,Unknown"|local_text }}{% endif %}</b>{% tr 'Pump relay' %}</span>
+<span><b>{{ card.today }}</b>{% tr 'Today · hh:mm:ss' %}</span>
+</div>
+{% if card.reason %}<p>{% tr 'Last controller report ·' %} <strong>{{ card.reason|local_text }}</strong></p>{% endif %}
+{% if r.temperature != None or r.humidity != None %}<p>{% tr 'Air temperature ·' %} {{ r.temperature|default_if_none:"—" }} {% tr '°C &nbsp; Humidity ·' %} {{ r.humidity|default_if_none:"—" }}%</p>{% endif %}
+{% if d.demo %}
+<form method="post" action="{% url 'iot:simulate' d.pk %}?period={{ period }}" class="iot-actions">{% csrf_token %}
+<button name="mode" value="low">{% tr 'Dry · ON +30s' %}</button><button name="mode" value="target">{% tr 'Target · OFF +2m' %}</button>
+<button name="mode" value="rise">{% tr 'Rising water' %}</button><button name="mode" value="high">{% tr 'Standing water · OFF +15s' %}</button><button name="mode" value="timeout">{% tr 'Timeout · OFF +1m' %}</button><button name="mode" value="normal">{% tr 'Normal · OFF' %}</button>
+</form>{% endif %}
+{% include 'iot/water.html' %}
+{% include 'iot/soil.html' %}
+<h3>{% tr 'Reported pump time · 7 days ·' %} {{ card.week }}</h3>
+<div class="run-chart">{% for day, time, height in card.bars %}
+<div><small>{{ time }}</small><div class="track"><span style="height:{{ height }}%"></span></div><small>{{ day|date:"D d" }}</small></div>
+{% endfor %}</div>
+<p class="muted">{% tr 'Reported relay time by receipt date (IST). Gaps are excluded. A relay signal does not confirm water flow.' %}</p>
+{% endif %}
+{% if not d.demo %}<details class="credentials"><summary>{% tr 'Device credentials' %}</summary>
+<p>{% tr 'Stop the controller first. Replacing the key disconnects the old firmware immediately. Update secrets.h and reflash.' %}</p>
+<form method="post" action="{% url 'iot:rotate' d.pk %}" class="iot-actions">{% csrf_token %}<button>{% tr 'Replace device key' %}</button></form>
+</details>{% endif %}
+</article>{% endwith %}{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/field.js' %}"></script>{% endblock %}

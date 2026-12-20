@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load agri_i18n %}
+
+{% load static %}
+{% block content %}
+<section class="panel" style="overflow-wrap:anywhere">
+<h1>{{ device.device_name }} {% tr '· ESP setup' %}</h1>
+<p class="notice">{% tr 'Save this key now. It is shown only once. Keep it out of Git and screenshots.' %}</p>
+<p>{% tr 'Firmware folder ·' %} <strong>firmware/{% if device.rover %}CaneRover{% else %}FieldNode{% endif %}</strong></p>
+<p>{% tr "Set the server address to your laptop's LAN address or HTTPS domain. Copy these lines into secrets.h." %}</p>
+<pre id="device-settings" style="white-space:pre-wrap">#define API_PATH "{% url 'iot:ingest' device.device_id %}"
+#define DEVICE_KEY "{{ key }}"{% if not device.rover %}
+#define SOIL_START {{ limits.0 }}
+#define SOIL_STOP {{ limits.1 }}{% endif %}</pre>
+<p>{% tr 'Current crop demo range ·' %} {{ limits.0 }}–{{ limits.1 }}{% tr '%. Check calibration and local crop requirements before using any motor. Changing a farm record does not reprogram the ESP.' %}</p>
+{% if not device.rover %}
+<form id="field-config" hidden>
+  <h2>{% tr 'Prepare FieldNode settings' %}</h2>
+  <p>{% tr 'Choose the sensors connected to your classic ESP32. Leave a box unchecked to use the corresponding analog probe.' %}</p>
+  <p><label><input style="width:auto" type="checkbox" name="soil"> {% tr 'ZTS-3002 7-in-1 · MAX3485 on GPIO16, 17 and 25' %}</label></p>
+  <p><label><input style="width:auto" type="checkbox" name="water"> {% tr 'A02YYUW ultrasonic · TX to GPIO33' %}</label></p>
+  <fieldset id="calibration" hidden disabled>
+    <legend>{% tr 'Water calibration' %}</legend>
+    <label>{% tr 'Sensor face to dry bed (mm)' %}<input name="bed" type="number" required min="32" max="4500"></label>
+    <label>{% tr 'Water depth at 100% (mm)' %}<input name="span" type="number" required min="1" max="4469"></label>
+    <small>{% tr 'Keep more than 30 mm between the sensor and the highest water surface. Use a ruler at the actual installation.' %}</small>
+  </fieldset>
+  <p><label><input style="width:auto" type="checkbox" name="gps" {% if device.gps_mode %}checked{% endif %}> {% tr 'NEO-6M GPS · TX to GPIO32 · Monitoring only' %}</label></p>
+  <p id="gps-note" hidden>{% tr 'Set the field centre and radius in My Farm. Enable “Match each upload by GPS” in this zone before connecting. Reports pause until a valid fix.' %}</p>
+  <button type="submit" class="primary">{% tr 'Download secrets.h' %}</button>
+  <p>{% tr 'Save this private file in firmware/FieldNode. Fill in Wi-Fi, server and certificate settings locally, check the sensor settings and upload the sketch. This download does not change the zone settings.' %}</p>
+</form>
+{% endif %}
+<a class="button primary" href="{% url 'iot:monitor' %}">{% tr 'Back to monitoring' %}</a>
+</section>
+{% endblock %}
+{% block scripts %}{% if not device.rover %}<script src="{% static 'js/field-config.js' %}"></script>{% endif %}{% endblock %}

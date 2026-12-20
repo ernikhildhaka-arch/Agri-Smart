@@ -1,0 +1,59 @@
+{% load agri_i18n %}
+{% with w=card.water %}
+<section class="water-panel">
+  <div class="water-title">
+    <h3>{% tr 'Field water level' %}</h3>
+    <nav class="periods" aria-label="{% tr 'Water history for' %} {{ d.device_name }}">
+      <a href="?period=1h#zone-{{ d.pk }}" {% if period == '1h' %}aria-current="true"{% endif %}>{% tr '1 hour' %}</a>
+      <a href="?period=24h#zone-{{ d.pk }}" {% if period == '24h' %}aria-current="true"{% endif %}>{% tr '24 hours' %}</a>
+      <a href="?period=7d#zone-{{ d.pk }}" {% if period == '7d' %}aria-current="true"{% endif %}>{% tr '7 days' %}</a>
+    </nav>
+  </div>
+  <div class="water-meta">
+    <span>{% tr 'High at' %} <strong>{{ d.farm.water_limit }}%</strong></span>
+    <span>{% tr 'Rise warning' %} <strong>+{{ d.farm.rise_limit }} {% tr 'points / 5 min' %}</strong></span>
+    <a href="{% url 'land:edit' d.farm.pk %}">{% tr 'Edit alert limits' %}</a>
+  </div>
+  {% if w %}
+    <div class="water-stats">
+      <span><b>{{ w.latest|floatformat:"-2" }}%</b> {% tr 'Last observed' %}</span>
+      {% if w.depth != None %}<span><b>{{ w.depth|floatformat:"-1" }} {% tr 'cm' %}</b> {% tr 'Last measured depth' %}</span>{% endif %}
+      <span><b>{{ w.peak|floatformat:"-2" }}%</b> {% tr 'Peak' %}</span>
+      <span><b>{% if w.count < 2 %}—{% else %}{% if w.delta > 0 %}+{% endif %}{{ w.delta|floatformat:"-2" }}{% endif %}</b> {% tr 'Net change (points)' %}</span>
+    </div>
+    <div class="water-plot">
+      <svg role="img" aria-label="{% tr 'Field water levels as a percentage of probe range. Peak' %} {{ w.peak }} {% tr 'percent. Latest' %} {{ w.latest }} {% tr 'percent.' %}" viewBox="0 0 722 195">
+        <g stroke="#dbe6ed" stroke-width="1">
+          <path d="M36 22H696 M36 59.5H696 M36 97H696 M36 134.5H696 M36 172H696"/>
+        </g>
+        <g font-size="12" text-anchor="end" fill="#465d72">
+          <text x="30" y="26">100</text><text x="30" y="63">75</text>
+          <text x="30" y="101">50</text><text x="30" y="138">25</text><text x="30" y="176">0</text>
+        </g>
+        <path d="M36 {{ w.threshold }}H696" stroke="#c2410c" stroke-dasharray="6 4" stroke-width="2"/>
+        <polyline fill="none" stroke="#087ca0" stroke-width="3" stroke-linejoin="round"
+          points="{% for x,y,t,v,depth in w.points %}{{ x }},{{ y }} {% endfor %}"/>
+        {% for x,y,t,v,depth in w.points %}
+        <circle cx="{{ x }}" cy="{{ y }}" r="{% if w.count > 50 %}2{% else %}4{% endif %}"
+          fill="{% if v >= d.farm.water_limit %}#c2410c{% else %}#087ca0{% endif %}">
+          <title>{{ t|date:"d M H:i:s" }} {% tr 'IST ·' %} {{ v }}%{% if depth != None %} · {{ depth|floatformat:"-1" }} {% tr 'cm' %}{% endif %}</title>
+        </circle>
+        {% endfor %}
+      </svg>
+      <div class="water-axis">
+        <span>{{ w.start|date:"d M H:i:s" }}</span><span>{{ w.end|date:"d M H:i:s" }}</span>
+      </div>
+    </div>
+    <p class="muted"><span class="water-key">{% tr '● Probe range (%)' %}</span> · <span class="limit-key">{% tr '– – High limit' %}</span> · {{ w.count }} {% tr 'sample' %}{% if site_language != 'hi' %}{{ w.count|pluralize }}{% endif %} {% tr '· IST' %}</p>
+    <small>{% tr 'Time follows the first and last readings in this window. Lines connect reported values across gaps. Water depth requires separate calibration.' %}</small>
+    <details>
+      <summary>{% tr 'Recent water readings' %}</summary>
+      <table><thead><tr><th>{% tr 'Received (IST)' %}</th><th>{% tr 'Level' %}</th><th>{% tr 'Depth (cm)' %}</th></tr></thead>
+        <tbody>{% for t,v,depth in w.recent %}<tr><td>{{ t|date:"d M, H:i:s" }}</td><td>{{ v }}%</td><td>{{ depth|floatformat:"-1"|default:"—" }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </details>
+  {% else %}
+    <p class="muted">{% tr 'No water samples in this window.' %}{% if d.demo %} {% tr 'Try Normal, then Rising water.' %}{% endif %}</p>
+  {% endif %}
+</section>
+{% endwith %}

@@ -1,1 +1,3 @@
-{% extends 'base.html' %}{% block content %}<section class="panel narrow"><h1>Delete record?</h1><p>This cannot be undone.</p><form method="post">{% csrf_token %}<button class="danger">Delete</button> <a href="javascript:history.back()">Cancel</a></form></section>{% endblock %}
+{% extends 'base.html' %}
+{% load agri_i18n %}
+{% block content %}<section class="panel narrow"><h1>{% tr 'Delete record?' %}</h1><p>{% tr 'This cannot be undone.' %}</p><form method="post">{% csrf_token %}<button class="danger">{% tr 'Delete' %}</button> <a href="javascript:history.back()">{% tr 'Cancel' %}</a></form></section>{% endblock %}
