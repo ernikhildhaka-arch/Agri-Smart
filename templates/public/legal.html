@@ -1,1 +1,3 @@
-{% extends 'base.html' %}{% block content %}<section class="page-hero"><span class="eyebrow green">AGRI SMART AI</span><h1>{{ page_title }}</h1><p>Last updated: September 2026</p></section><section class="panel legal">{% for title,body in sections %}<h2>{{ title }}</h2><p>{{ body }}</p>{% endfor %}<p>For questions about these terms, please <a href="{% url 'dashboard:contact' %}">contact us</a>.</p></section>{% endblock %}
+{% extends 'base.html' %}
+{% load agri_i18n %}
+{% block content %}<section class="page-hero"><span class="eyebrow green">{% tr 'AGRI SMART AI' %}</span><h1>{{ page_title|local_text }}</h1><p>{% tr 'Last updated: September 2026' %}</p></section><section class="panel legal">{% for title,body in sections %}<h2>{{ title|local_text }}</h2><p>{{ body|local_text }}</p>{% endfor %}<p>{% tr 'For questions about these terms, please' %} <a href="{% url 'dashboard:contact' %}">{% tr 'contact us' %}</a>.</p></section>{% endblock %}

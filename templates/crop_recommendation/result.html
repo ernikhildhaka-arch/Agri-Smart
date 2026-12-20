@@ -1,1 +1,19 @@
-{% extends 'base.html' %}{% block content %}<section class="panel"><h1>Recommended crop: {{ recommendation.crop }}</h1><p><span class="tag">{{ recommendation.source|title }}</span> {% if recommendation.confidence %}Confidence: {{ recommendation.confidence|floatformat:0 }}%{% endif %}</p>{% if outcome.note %}<p class="notice">{{ outcome.note }}</p>{% endif %}<h2>Basic guidance</h2><p>{{ outcome.guidance }}</p><h2>Your inputs</h2><table>{% for field,value in inputs %}<tr><td>{{ field|title }}</td><td>{{ value }}</td></tr>{% endfor %}</table><br><a class="primary button" href="{% url 'crop:create' %}">New recommendation</a></section>{% endblock %}
+{% extends 'base.html' %}
+{% load agri_i18n %}
+
+{% block content %}
+<section class="panel">
+  <h1>{% tr 'Experimental crop suggestion ·' %} {{ recommendation.crop|local_text }}</h1>
+  <p><span class="tag">{{ recommendation.source|title|local_text }}</span>
+     {% if recommendation.confidence %}{% tr 'Model score' %} {% widthratio recommendation.confidence 1 100 %}%{% endif %}</p>
+  {% if outcome.note %}<p class="notice">{{ outcome.note|local_sentence }}</p>{% endif %}
+  {% if outcome.plan %}
+    <h2>{% tr 'Basic guidance' %}</h2>
+    <p>{{ outcome.guidance|local_text }}</p>
+    {% include 'partials/fertility.html' with plan=outcome.plan %}
+  {% endif %}
+  <h2>{% tr 'Your inputs' %}</h2>
+  <table>{% for field,value in inputs %}<tr><td>{{ field|title|local_text }}</td><td>{{ value|local_text }}</td></tr>{% endfor %}</table>
+  <br><a class="primary button" href="{% url 'crop:create' %}">{% tr 'New recommendation' %}</a>
+</section>
+{% endblock %}

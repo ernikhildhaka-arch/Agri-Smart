@@ -4,9 +4,19 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from django.conf import settings
+from apps.dashboard.language import hindi
 
 
 def _fallback(message, user, reason=None):
+    if hindi():
+        if any(term in message.lower() for term in ('मिट्टी', 'खाद', 'उर्वरक', 'soil', 'fertilizer', 'npk')):
+            advice = 'खाद तय करने से पहले मिट्टी की ताज़ा जाँच कराएँ और स्थानीय कृषि विशेषज्ञ की सलाह लें। मिट्टी और उर्वरक पेज पर नाइट्रोजन, फॉस्फोरस और पोटैशियम के मान भरकर सारांश देखें।'
+        elif any(term in message.lower() for term in ('पानी', 'सिंचाई', 'नमी', 'water', 'irrigat', 'moisture')):
+            advice = 'फसल की अवस्था और मिट्टी की नमी देखकर सिंचाई करें। मिट्टी पहले से पानी से भरी हो तो और पानी न दें।'
+        else:
+            advice = 'फसल, मिट्टी, सिंचाई, खर्च और योजना के बारे में सवाल पूछें। अपने खेत के लिए स्थानीय कृषि विस्तार अधिकारी से सलाह लें।'
+        state = getattr(getattr(user, 'farmer_profile', None), 'state', '')
+        return 'स्थानीय मार्गदर्शन · एआई अभी उपलब्ध नहीं है। ' + advice + (f' आपका राज्य {state} है।' if state else '')
     context = f' Your saved state is {getattr(getattr(user, "farmer_profile", None), "state", "") or "not set"}.'
     msg = message.lower()
     if any(word in msg for word in ('fertilizer', 'soil', 'npk')):
@@ -42,7 +52,8 @@ def _gemini_reply(message):
         'contents': [{'parts': [{'text': (
             'You are a careful agricultural planning assistant. Give concise, practical advice, '
             'state uncertainty, and recommend local agronomists for high-stakes decisions. '
-            f'User question: {message}'
+            + ('Respond entirely in Hindi using Devanagari script. ' if hindi() else '')
+            + f'User question: {message}'
         )}]}],
         'generationConfig': {'temperature': 0.3, 'maxOutputTokens': 500},
     }

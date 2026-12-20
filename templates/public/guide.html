@@ -1,1 +1,28 @@
-{% extends 'base.html' %}{% block content %}<section class="page-hero"><span class="eyebrow green">START HERE</span><h1>How to use AGRI SMART AI</h1><p>Follow these simple steps to set up your farm workspace and start using decision-support tools.</p></section><section class="guide-grid"><article><b>1</b><h2>Create your account</h2><p>Register, then add your state and district in Profile. This helps with future scheme and weather matching.</p></article><article><b>2</b><h2>Add your farm</h2><p>Open My Farm and enter land area, soil type, irrigation method, location, and current crop.</p></article><article><b>3</b><h2>Check weather</h2><p>Open Weather. It uses demo data until you add <code>OPENWEATHER_API_KEY</code> to your <code>.env</code> file.</p></article><article><b>4</b><h2>Use recommendations</h2><p>Enter soil and climate data in Crop Recommendation. The result is clearly labelled ML or demo fallback.</p></article><article><b>5</b><h2>Track farm finances</h2><p>Add expenses to see your category and monthly graphs, then use Profit Prediction to plan a crop budget.</p></article><article><b>6</b><h2>Monitor IoT later</h2><p>Attach a device to a farm. AGRI SMART AI will compare moisture to that farm’s crop and show high/low-water alerts.</p></article></section>{% endblock %}
+{% extends 'base.html' %}
+{% load agri_i18n %}
+
+{% block content %}
+<section class="page-hero">
+  <span class="eyebrow green">{% tr 'START HERE' %}</span>
+  <h1>{% tr 'How to use Agri Smart AI' %}</h1>
+  <p>{% tr 'Set up a field, explore the monitoring demo and review crop suggestions.' %}</p>
+</section>
+<section class="guide-grid">
+  <article><b>1</b><h2>{% tr 'Create your account' %}</h2>
+    <p>{% tr 'Register and set your district and state in Profile for weather and scheme searches.' %}</p></article>
+  <article><b>2</b><h2>{% tr 'Save each field' %}</h2>
+    <p>{% tr 'In My Farm, enter the planted crop, soil type and irrigation method. Set water alerts for the field. GPS matching is optional.' %}</p></article>
+  <article><b>3</b><h2>{% tr 'Try the irrigation demo' %}</h2>
+    <p>{% tr 'In IoT Monitoring, add a Demo · Irrigation device. Choose Normal, Rising water and Standing water. The chart shows the probe range over time. The relay chart tracks reported run time.' %}</p></article>
+  <article><b>4</b><h2>{% tr 'Review the soil sample' %}</h2>
+    <p>{% tr 'Check the source of the soil type and the nutrient units. Use a soil test for missing values. The soil-only ranking is experimental. Review fertilizer timing with a local adviser.' %}</p></article>
+  <article><b>5</b><h2>{% tr 'Inspect four plants' %}</h2>
+    <p>{% tr 'Add a Demo · Four-plant rover. Scan twice to compare two stops. Review alerts by row and plant number. Real insect observations require a person or external detector.' %}</p></article>
+  <article><b>6</b><h2>{% tr 'Check weather' %}</h2>
+    <p>{% tr 'Weather uses labelled demo data if live conditions are unavailable. Use the full crop form to include weather and season.' %}</p></article>
+  <article><b>7</b><h2>{% tr 'Track farm finances' %}</h2>
+    <p>{% tr 'Enter expenses to see category and monthly charts. Use Profit Prediction to compare budgets and download your farm report from the dashboard.' %}</p></article>
+  <article><b>8</b><h2>{% tr 'Connect live devices' %}</h2>
+    <p>{% tr 'Register an ESP device separately from your demo. Save its key and check the hardware setup guide before connecting a motor. Browser alerts require an open monitoring tab.' %}</p></article>
+</section>
+{% endblock %}

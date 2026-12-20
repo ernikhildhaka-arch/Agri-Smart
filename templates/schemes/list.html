@@ -1,1 +1,104 @@
-{% extends 'base.html' %}{% block content %}<section class="panel"><h1>Government scheme directory</h1><p class="notice">Only verified information entered by an administrator should be treated as current. This starter database contains no invented schemes.</p><form method="get" class="filters"><input name="state" value="{{ state }}" placeholder="Filter by state"><button>Filter</button></form></section>{% for scheme in schemes %}<article class="panel"><h2>{{ scheme.name }}</h2><p>{{ scheme.description }}</p><p><strong>Eligibility:</strong> {{ scheme.eligibility }}</p><p><strong>Benefits:</strong> {{ scheme.benefits }}</p>{% if scheme.official_url %}<a href="{{ scheme.official_url }}" rel="noopener" target="_blank">Official information</a>{% endif %}</article>{% empty %}<section class="panel"><p>No verified schemes have been added for this selection.</p></section>{% endfor %}{% endblock %}
+{% extends 'base.html' %}
+{% load agri_i18n static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/schemes.css' %}">{% endblock %}
+{% block title %}{% tr 'Government scheme directory' %}{% endblock %}
+{% block content %}
+<div class="schemes">
+    <section class="panel">
+        <h1>{% tr 'Government scheme directory' %}</h1>
+        <p>{% if hi %}अपना शहर, ज़िला, राज्य या पिन कोड डालें। हम उस राज्य और केंद्र की किसान योजनाएँ दिखाएँगे।{% else %}Enter a city, district, state or PIN to see farmer guides for that state and across India.{% endif %}</p>
+        <form class="scheme-search" method="get">
+            <label class="field">{% if hi %}जगह या पिन कोड{% else %}Location or PIN{% endif %}
+                <input name="location" list="scheme-regions" value="{{ location }}" maxlength="100" placeholder="{% if hi %}करनाल, हरियाणा या 132001{% else %}Karnal, Haryana or 132001{% endif %}">
+            </label>
+            <datalist id="scheme-regions">
+                {% for name in regions %}<option value="{{ name }}"></option>{% endfor %}
+            </datalist>
+            <label class="field">{% if hi %}योजना या विषय{% else %}Scheme or keyword{% endif %}
+                <input type="search" name="q" value="{{ keyword }}" maxlength="120" placeholder="{% if hi %}किसान, बीमा, ड्रिप{% else %}PM Kisan, insurance, drip{% endif %}">
+            </label>
+            <label class="field">{% if hi %}ज़रूरत{% else %}Category{% endif %}
+                <select name="category">
+                    <option value="">{% if hi %}सभी श्रेणियाँ{% else %}All categories{% endif %}</option>
+                    {% for key,label in categories %}<option value="{{ key }}" {% if category == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                </select>
+            </label>
+            <label class="field">{% if hi %}क्षेत्र{% else %}Coverage{% endif %}
+                <select name="scope">
+                    <option value="">{% if hi %}सभी योजनाएँ{% else %}All guides{% endif %}</option>
+                    <option value="national" {% if scope == 'national' %}selected{% endif %}>{% if hi %}केवल केंद्र{% else %}National only{% endif %}</option>
+                    <option value="regional" {% if scope == 'regional' %}selected{% endif %}>{% if hi %}राज्य और क्षेत्र{% else %}State and regional{% endif %}</option>
+                </select>
+            </label>
+            <button class="primary">{% if hi %}योजनाएँ खोजें{% else %}Find schemes{% endif %}</button>
+            <a href="?location=">{% if hi %}फ़िल्टर हटाएँ{% else %}Clear filters{% endif %}</a>
+        </form>
+        {% if location and not state %}
+            <div class="scheme-warning" role="status">
+                {% if choices %}
+                    {% if hi %}इस नाम के कई स्थान हैं। राज्य चुनें।{% else %}More than one state matches. Choose your state.{% endif %}
+                    {% for choice in choices %}<a href="{% querystring location=choice page=None %}">{{ choice }}</a> {% endfor %}
+                {% else %}
+                    {% if hi %}स्थान नहीं मिला। राज्य का नाम या छह अंकों का पिन कोड आज़माएँ।{% else %}Location not recognised. Try a state name or a six-digit PIN.{% endif %}
+                {% endif %}
+                {% if hi %}अभी राज्य की योजनाएँ नहीं दिखाई गई हैं।{% else %}Regional guides are hidden until the state is known.{% endif %}
+            </div>
+        {% endif %}
+        <div class="scheme-links">
+            {% if state %}
+                <strong>{{ state }}</strong>
+                <a href="{{ state_directory }}" target="_blank" rel="noopener noreferrer">{% if hi %}माईस्कीम पर राज्य की योजनाएँ{% else %}State schemes on myScheme{% endif %} ↗</a>
+                <a href="{{ portal }}" target="_blank" rel="noopener noreferrer">{% if hi %}स्थानीय सरकारी स्रोत{% else %}Local government resource{% endif %} ↗</a>
+            {% endif %}
+            <a href="{{ directory }}" target="_blank" rel="noopener noreferrer">{% if hi %}माईस्कीम पर भारत की सभी श्रेणियाँ खोजें{% else %}Search all Indian scheme categories on myScheme{% endif %} ↗</a>
+        </div>
+    </section>
+    <div class="scheme-heading">
+        <h2>{% if hi %}उपलब्ध गाइड{% else %}Matching guides{% endif %} <span class="tag">{{ page.paginator.count }}</span></h2>
+        <p>{% if hi %}यह चुनी हुई सूची है। जगह से केवल राज्य पता चलता है। पात्रता, ज़िले की शर्तें, ज़रूरी कागज़ और आवेदन की तारीख आधिकारिक स्रोत पर ज़रूर जाँचें।{% else %}This is a selection of guides. Location matches the state only. Confirm eligibility, district rules, mandatory documents and application dates at the official source.{% endif %}</p>
+    </div>
+    <div class="scheme-grid">
+        {% for guide in schemes %}
+        <article>
+            <div class="scheme-meta">
+                <span class="tag">{% if guide.state %}{{ guide.state }}{% elif hi %}केंद्र{% else %}National{% endif %}</span>
+                <span>{{ guide.category }}</span>
+            </div>
+            <h3>{{ guide.name }}</h3>
+            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
+            <p>{{ guide.benefits }}</p>
+            <p><strong>{% if hi %}कौन पात्र है?{% else %}Who qualifies?{% endif %}</strong> {{ guide.eligibility }}</p>
+            {% if guide.documents or guide.steps %}
+            <details>
+                <summary>{% if hi %}कागज़ और आवेदन का तरीका{% else %}Documents and how to apply{% endif %}</summary>
+                {% if guide.documents %}<h4>{% if hi %}ये कागज़ तैयार रखें{% else %}What to prepare{% endif %}</h4><p>{{ guide.documents }}</p>{% endif %}
+                {% if guide.steps %}<h4>{% if hi %}आवेदन कैसे करें{% else %}How to apply{% endif %}</h4><p>{{ guide.steps }}</p>{% endif %}
+            </details>
+            {% endif %}
+            <div class="scheme-links">
+                {% if guide.record.apply_url %}
+                    <a href="{{ guide.record.apply_url }}" target="_blank" rel="noopener noreferrer">{% if hi %}सरकारी पोर्टल खोलें{% else %}Open official portal{% endif %} ↗</a>
+                {% endif %}
+                {% if guide.record.official_url and guide.record.official_url != guide.record.apply_url %}
+                    <a href="{{ guide.record.official_url }}" target="_blank" rel="noopener noreferrer">{% if hi %}आधिकारिक जानकारी{% else %}Official information{% endif %} ↗</a>
+                {% endif %}
+            </div>
+            <div class="scheme-meta">
+                {% if guide.record.verified_at %}<span>{% if hi %}स्रोत देखा गया{% else %}Source reviewed{% endif %} {{ guide.record.verified_at|date:"d/m/Y" }}</span>{% endif %}
+                {% if guide.record.closes_on %}<strong>{% if hi %}अंतिम तिथि{% else %}Apply by{% endif %} {{ guide.record.closes_on|date:"d/m/Y" }}</strong>{% endif %}
+            </div>
+        </article>
+        {% empty %}
+        <p class="panel">{% if hi %}इन फ़िल्टर से कोई गाइड नहीं मिली। फ़िल्टर हटाएँ या ऊपर दिए सरकारी स्रोत देखें।{% else %}No local guides match these filters. Clear filters or check the government links above.{% endif %}</p>
+        {% endfor %}
+    </div>
+    {% if page.has_other_pages %}
+    <div class="scheme-pages">
+        {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">← {% if hi %}पिछला{% else %}Previous{% endif %}</a>{% endif %}
+        <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">{% if hi %}अगला{% else %}Next{% endif %} →</a>{% endif %}
+    </div>
+    {% endif %}
+    <small>{% if hi %}स्थान सूची का आधार{% else %}Location index adapted from{% endif %} <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+</div>
+{% endblock %}

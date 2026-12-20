@@ -11,4 +11,5 @@ urlpatterns = [
     path('terms/', views.terms, name='terms'),
     path('guide/', views.guide, name='guide'),
     path('language/toggle/', views.toggle_language, name='toggle_language'),
+    path('report/download/', views.download_report, name='download_report'),
 ]

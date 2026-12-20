@@ -1,0 +1,50 @@
+.zone { overflow-wrap:anywhere; min-width:0 }
+.zone h2 { margin:0 }
+.zone-tools {display:flex;gap:.7rem;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.zone-tools .remove-zone {font-size:.9rem;color:#a12222;font-weight:600}
+.remove-panel {max-width:42rem;margin:2rem auto;overflow-wrap:anywhere}
+.remove-panel .iot-actions button {background:#a12222;color:white;border-color:#a12222}
+.zone .quiet { background:var(--slate-100);color:var(--slate-600) }
+.iot-actions {flex-wrap:wrap; margin-bottom:1.25rem}
+.iot-actions select {width:auto}
+.plants {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.6rem;margin:1rem 0}
+.plant {background:var(--agri-50);border-top:3px solid var(--agri-600);padding:.8rem;border-radius:8px;font-size:.88rem}
+.plant.flag {background:#fffbeb;border-color:var(--amber-500)}
+.run-chart {display:grid;grid-template-columns:repeat(7,minmax(65px,1fr));gap:.35rem;overflow:auto;text-align:center;font-size:.92rem;font-variant-numeric:tabular-nums}
+.track {display:flex;align-items:end;background:var(--slate-50);height:110px;border-bottom:1px solid var(--slate-200);margin:.4rem 0}
+.track span {width:58%;margin:auto auto 0;background:linear-gradient(var(--agri-400),var(--agri-700));border-radius:6px 6px 0 0}
+summary {cursor:pointer;font-weight:700;color:var(--agri-800);padding:.65rem 0}
+.zone details {border-top:1px solid var(--slate-200)}
+.zone .iot-alert {padding:.8rem}
+.zone {scroll-margin-top:6rem}
+.zone .placement {margin-bottom:.7rem}
+.notification-actions {align-items:center}
+.notification-actions button[hidden] {display:none}
+.placement input[type=checkbox] {width:auto;vertical-align:middle}
+.placement .iot-actions {align-items:center}
+.zone .field-alerts .notice {margin:.7rem 0}
+.field-alerts button {margin-top:.6rem;padding:.4rem .6rem;cursor:pointer}
+.water-panel,.soil-panel {margin:1.5rem 0;padding:1.1rem;border:1px solid var(--slate-200);border-radius:14px}
+.water-title,.water-meta,.water-axis,.water-stats,.periods {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.water-title,.water-axis {justify-content:space-between}
+.water-title h3,.soil-panel h3 {margin:0}
+.periods {background:var(--slate-100);padding:.2rem;gap:.15rem;border-radius:8px}
+.periods a {padding:.35rem .7rem;text-decoration:none;font-size:.85rem;border-radius:6px;font-weight:600}
+.periods a[aria-current] {background:#14532d;color:white}
+.water-meta,.water-axis,.water-stats,.soil-readings,.fertility,.crop-note {font-size:.9rem;color:var(--slate-600)}
+.water-meta {margin:.6rem 0 1rem}
+.water-stats {gap:1.7rem}
+.water-stats b,.soil-readings b {display:block;color:var(--slate-900);font-size:1.25rem}
+.water-plot {overflow:auto}
+.water-plot svg {display:block;width:100%;min-width:420px}
+.water-axis {min-width:420px;margin:-.5rem 2% .5rem 5%;font-variant-numeric:tabular-nums}
+.water-key {color:#036684}
+.limit-key {color:#9a3412}
+.soil-readings {display:grid;grid-template-columns:repeat(auto-fit,minmax(107px,1fr));gap:.65rem;margin-top:1rem}
+.soil-readings div,.crop-note {background:var(--slate-50);padding:.8rem;border-radius:10px}
+.soil-readings small {display:block}
+.crop-note {background:#edfaf4;margin:1rem 0}
+.fertility {margin:1rem 0;border-left:3px solid var(--agri-600);padding:.25rem 1rem}
+.fertility h3 {font-size:1.05rem}
+.zone .primary {margin-top:.75rem}
+@media(max-width:600px){.zone{padding:1rem}.water-stats{gap:.6rem}.water-panel,.soil-panel{padding:.7rem}.zone .title-row{flex-wrap:wrap}}

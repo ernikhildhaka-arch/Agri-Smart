@@ -1,1 +1,3 @@
-{% extends 'base.html' %}{% block content %}<section class="panel narrow"><h1>{% if object %}Edit{% else %}Add{% endif %} farm</h1><form method="post">{% include 'partials/form.html' with form=form submit='Save farm' %}</form></section>{% endblock %}
+{% extends 'base.html' %}
+{% load agri_i18n %}
+{% block content %}<section class="panel narrow"><h1>{% if object %}{% tr 'Edit farm' %}{% else %}{% tr 'Add farm' %}{% endif %}</h1><form method="post">{% include 'partials/form.html' with form=form submit='Save farm' %}</form></section>{% endblock %}

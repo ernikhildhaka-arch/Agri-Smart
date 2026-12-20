@@ -1,0 +1,1 @@
+plot_code,district,state,year,season,sowing_date,soil_test_date,sample_depth_cm,soil_type,N,N_unit,P,P_unit,K,K_unit,pH,moisture_pct,moisture_method,air_temp_c,humidity_pct,rain_mm,rain_period_start,rain_period_end,irrigation_type,crop_grown,area_ha,harvest_date,yield_kg_ha,cost_inr_ha,source,consent_record_code

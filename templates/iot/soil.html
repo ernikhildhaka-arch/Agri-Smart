@@ -1,0 +1,45 @@
+{% load agri_i18n %}
+{% with info=card.soil r=card.soil.sample %}
+<section class="soil-panel">
+  <h3>{% tr 'Soil sample' %}</h3>
+  {% if r %}<small>{{ r.timestamp|date:"d M Y, H:i:s" }} {% tr 'IST · Moisture' %} {{ r.soil_moisture|floatformat:"-1"|default:"—" }}{% if r.soil_moisture != None %}%{% endif %}{% if info.stale %} {% tr '· Last known values' %}{% endif %}</small>{% endif %}
+  <div class="soil-readings">
+    {% for name,value,rating in info.nutrients %}
+      <div><small>{{ name|local_text }}</small><b>{{ value|default_if_none:"—" }}</b>
+      {% if value != None %}<small>{{ info.unit|local_text }}</small>{% endif %}
+      {% if rating %}<small>{% tr 'Test rating ·' %} {{ rating|local_text }}</small>{% endif %}</div>
+    {% endfor %}
+    <div><small>{% tr 'Soil pH' %}</small><b>{{ r.soil.ph|floatformat:"-2"|default:"—" }}</b></div>
+    {% if r.soil.soil_temperature_c != None %}<div><small>{% tr 'Soil temperature' %}</small><b>{{ r.soil.soil_temperature_c|floatformat:"-1" }} {% tr '°C' %}</b></div>{% endif %}
+    {% if r.soil.ec_us_cm != None %}<div><small>{% tr 'Conductivity' %}</small><b>{{ r.soil.ec_us_cm }}</b><small>{% tr 'µS/cm' %}</small></div>{% endif %}
+    <div><small>{% tr 'Soil type' %}</small><b>{{ info.texture|default:"—"|local_text }}</b><small>{% if r.soil.texture %}{% tr 'Calculated' %}{% elif r.soil.soil_type %}{% tr 'Reported' %}{% else %}{% tr 'Farm profile' %}{% endif %}</small></div>
+  </div>
+  {% if r.soil.npk_source == 'zts3002' %}<p class="muted">{% tr 'ZTS-3002 nutrient estimates may be derived from conductivity. Verify with a soil test before planning fertilizer doses.' %}</p>{% endif %}
+  {% if r.soil.texture %}
+    <small>{% tr 'Sand' %} {{ r.soil.texture.sand }}{% tr '% · Silt' %} {{ r.soil.texture.silt }}{% tr '% · Clay' %} {{ r.soil.texture.clay }}% ·
+      <a href="https://www.nrcs.usda.gov/sites/default/files/2022-09/SSM-ch3.pdf#page=40">{% tr 'USDA texture classes' %}</a></small>
+  {% endif %}
+  {% if info.suggestion %}
+    <div class="crop-note">
+      <small>{% tr 'Experimental soil-only suggestion' %}{% if d.demo %} {% tr '· Simulated inputs' %}{% endif %}</small>
+      <h3>{{ info.suggestion.crop|local_text }}</h3>
+      <p>{{ info.suggestion.note|local_sentence }}</p>
+      {% if info.unseen_texture %}<p>{% tr 'This texture is outside the example dataset. The model may ignore the soil type.' %}</p>{% endif %}
+      <small>{% tr 'Training units are unverified. The model uses raw values. This suggestion does not change the planted crop or control the pump.' %}</small>
+    </div>
+  {% elif info.model_missing %}
+    <p class="muted">{% tr 'The soil model is unavailable. Run' %} <code>manage.py train_crops --save</code> {% tr 'to enable suggestions.' %}</p>
+  {% elif info.stale %}
+    <p class="muted">{% tr 'Waiting for a fresh reading before suggesting a crop.' %}</p>
+  {% else %}
+    <p class="muted">{% tr 'Automatic suggestions need N, P, K, their unit, pH and moisture together, plus soil type from the field profile or probe. A dash means no value was supplied.' %}</p>
+  {% endif %}
+  {% include 'partials/fertility.html' with plan=info.current_plan %}
+  {% if info.suggested_plan and info.suggested_plan.crop|lower != d.farm.current_crop|lower %}
+    <details><summary>{% tr 'Fertilizer guidance for the suggested crop ·' %} {{ info.suggested_plan.crop|local_text }}</summary>
+      {% include 'partials/fertility.html' with plan=info.suggested_plan %}
+    </details>
+  {% endif %}
+  {% if r.soil_moisture != None and r and not info.stale %}<a class="button primary" href="{% url 'crop:create' %}?device={{ d.pk }}">{% tr 'Use soil reading for crop advice' %}</a>{% endif %}
+</section>
+{% endwith %}
