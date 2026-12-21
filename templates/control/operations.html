@@ -1,0 +1,37 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+<div class="cp">
+<section>
+<form class="filters" method="get">
+<label>Farm <select name="farm"><option value="">All farms</option>
+{% for item in farms %}<option value="{{ item.pk }}" {% if farm == item %}selected{% endif %}>{{ item.name }} · {{ item.owner }}</option>{% endfor %}</select></label>
+<label>Weather location <input type="search" name="location" value="{{ request.GET.location }}" placeholder="Use farm location"></label>
+<button class="pill">Update</button>
+<a href="{% url 'control:iot_iotreading_changelist' %}?device__rover__exact=1">Rover scans →</a>
+</form>
+{% if farm %}
+<div class="line">{{ farm.location }} · {{ farm.current_crop|default:"No crop recorded" }} · {{ farm.area_acres }} acres
+{% if farm.latitude != None and farm.longitude != None %}
+<a rel="noreferrer" target="_blank" href="https://www.openstreetmap.org/?mlat={{ farm.latitude|stringformat:'f' }}&mlon={{ farm.longitude|stringformat:'f' }}">Open field in OpenStreetMap ↗</a>
+{% endif %}
+<a href="{% url 'control:land_farm_change' farm.pk %}">Edit field & alert limits →</a></div>
+{% endif %}
+{% if weather %}<div class="line"><b>{{ weather.location }} · {{ weather.temperature }}°C · {{ weather.condition }}</b> {{ weather.humidity }}% humidity · {{ weather.wind_speed }} km/h wind <mark>{{ weather.source }} data</mark></div>
+{% for alert in weather.alerts %}<p>{{ alert }}</p>{% endfor %}{% endif %}
+</section>
+<section>
+<h2>Device status <button type="button" class="pill" id="refresh">Refresh now</button></h2>
+<p>Latest report for each device in its current field. Showing up to 100 devices. Reload to check for new reports.</p>
+<div class="scroll"><table><thead><tr><th>Device</th><th>Field</th><th>Signal</th><th>Last contact</th><th>Soil</th><th>Water</th><th>Pump</th><th>Alerts</th></tr></thead>
+<tbody>{% for device,sample,count in rows %}<tr>
+<td><a href="{% url 'control:iot_device_change' device.pk %}">{{ device }}</a></td>
+<td>{{ device.farm }}</td>
+<td>{% if device.demo %}Demo{% elif not device.last_seen or device.last_seen < stale %}<mark>Stale</mark>{% else %}Reporting{% endif %}</td>
+<td>{% if sample %}<a href="{% url 'control:iot_iotreading_change' sample.pk %}">{{ sample.timestamp|date:"j M H:i:s" }}</a>{% else %}—{% endif %}</td>
+<td>{% if sample.soil_moisture != None %}{{ sample.soil_moisture }}%{% else %}—{% endif %}</td>
+<td>{% if sample.water_level != None %}{{ sample.water_level }}%{% else %}—{% endif %}</td>
+<td>{{ sample.pump_on|yesno:"On,Off,—" }}</td><td>{{ count }}</td></tr>
+{% empty %}<tr><td colspan="8">No devices here yet. Register devices from the farmer’s IoT Monitoring page.</td></tr>{% endfor %}</tbody></table></div>
+<p>Alert limits apply to the dashboard. Physical relay control remains on the ESP32.</p>
+</section></div>
+{% endblock %}

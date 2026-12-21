@@ -1,0 +1,12 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+<div class="cp split">
+<section><h2>Local files</h2>{% for label,file,size in files %}<div class="line"><span>{{ label }}<small>{{ file }}</small></span>{% if size %}{{ size|filesizeformat }}{% else %}<mark>Missing</mark>{% endif %}</div>{% endfor %}</section>
+<section><h2>Service configuration</h2>{% for label,active in services %}<div class="line">{{ label }}<b>{{ active|yesno:"Configured,Unset" }}</b></div>{% endfor %}<small>Checks settings only. Connectivity is unverified.</small></section>
+<section><h2>Crop model evaluation</h2><p>Train and score both crop classifiers on the bundled demonstration CSV using a random 20% holdout. This takes a few seconds and leaves deployed models unchanged.</p>
+<form method="post">{% csrf_token %}<button class="pill" id="evaluate">Run evaluation</button></form></section>
+<section><h2>Prediction sources <a href="{% url 'control:crop_recommendation_recommendation_changelist' %}">History →</a></h2>
+{% for item in sources %}<div class="line">{{ item.source }}<b>{{ item.total }}</b></div>{% empty %}No predictions saved yet.{% endfor %}</section>
+</div>
+{% if report %}<div class="cp"><section><h2>Evaluation results</h2><pre>{{ report }}</pre></section></div>{% endif %}
+{% endblock %}

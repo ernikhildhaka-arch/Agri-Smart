@@ -1,0 +1,13 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+<div class="cp split">
+{% include 'control/chart.html' %}
+<section><h2>Field activity report</h2><p>Daily sample counts and reported relay minutes for the last {{ days }} days, including today.</p>
+<a class="pill" href="?format=csv&days={{ days }}">Download CSV ↓</a>
+<div class="line">Recorded expenses in this period <b>₹{{ expenses }}</b></div></section>
+<section><h2>Recommended crops · all time</h2>
+{% for item in crops %}<div class="line">{{ item.crop }}<b>{{ item.total }}</b></div>{% empty %}No non-demo recommendations.{% endfor %}</section>
+<section><h2>Farmers by state · top five</h2>
+{% for item in states %}<div class="line">{{ item.state }}<b>{{ item.total }}</b></div>{% empty %}No states recorded yet.{% endfor %}</section>
+</div>
+{% endblock %}

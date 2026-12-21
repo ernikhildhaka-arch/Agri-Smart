@@ -10,15 +10,19 @@
 
         <link rel="stylesheet" href="{% static 'css/app.css' %}?v=6">
         {% block extra_css %}{% endblock %}
+        <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+        <script defer src="{% static 'js/portal.js' %}"></script>
     </head>
 
     <body class="{% if user.is_authenticated %}is-authenticated{% else %}is-public{% endif %}">
+        {% include 'partials/icons.html' %}
         <header>
             <a class="brand" href="{% url 'dashboard:landing' %}">
-                <b>✦</b> {% tr 'AGRI' %} <span>{% tr 'SMART AI' %}</span>
+                <b><svg class="glyph" aria-hidden="true"><use href="#i-leaf"/></svg></b> {% tr 'AGRI' %} <span>{% tr 'SMART AI' %}</span>
             </a>
 
-            <nav class="public-nav">
+            <button class="menu-toggle" hidden aria-controls="navigation" aria-expanded="false">{% if site_language == 'hi' %}मेन्यू{% else %}Menu{% endif %} ☰</button>
+            <nav class="public-nav" id="navigation">
                 <a href="{% url 'dashboard:guide' %}">{% tr 'How it works' %}</a>
 
                 <a href="{% url 'dashboard:about' %}">
@@ -70,47 +74,48 @@
         <div class="shell">
             {% if user.is_authenticated %}
                 <aside>
-                    <a href="{% url 'dashboard:home' %}">
+                    {% if user.is_staff %}<a href="{% url 'control:index' %}"><svg class="glyph" aria-hidden="true"><use href="#i-gov"/></svg>{% if site_language == 'hi' %}प्रशासन{% else %}Control panel{% endif %}</a>{% endif %}
+                    <a href="{% url 'dashboard:home' %}"><svg class="glyph" aria-hidden="true"><use href="#i-grid"/></svg>
                         {% tr 'Dashboard' %}
                     </a>
 
-                    <a href="{% url 'land:list' %}">
+                    <a href="{% url 'land:list' %}"><svg class="glyph" aria-hidden="true"><use href="#i-farm"/></svg>
                         {% tr 'My Farm' %}
                     </a>
 
-                    <a href="{% url 'weather:overview' %}">
+                    <a href="{% url 'weather:overview' %}"><svg class="glyph" aria-hidden="true"><use href="#i-sun"/></svg>
                         {% tr 'Weather' %}
                     </a>
 
-                    <a href="{% url 'crop:create' %}">
+                    <a href="{% url 'crop:create' %}"><svg class="glyph" aria-hidden="true"><use href="#i-leaf"/></svg>
                         {% tr 'Crop Recommendation' %}
                     </a>
 
-                    <a href="{% url 'soil:guidance' %}">
+                    <a href="{% url 'soil:guidance' %}"><svg class="glyph" aria-hidden="true"><use href="#i-soil"/></svg>
                         {% tr 'Soil & Fertilizer' %}
                     </a>
 
-                    <a href="{% url 'profit:predict' %}">
+                    <a href="{% url 'profit:predict' %}"><svg class="glyph" aria-hidden="true"><use href="#i-chart"/></svg>
                         {% tr 'Profit Prediction' %}
                     </a>
 
-                    <a href="{% url 'expenses:list' %}">
+                    <a href="{% url 'expenses:list' %}"><svg class="glyph" aria-hidden="true"><use href="#i-wallet"/></svg>
                         {% tr 'Expenses' %}
                     </a>
 
-                    <a href="{% url 'schemes:list' %}">
+                    <a href="{% url 'schemes:list' %}"><svg class="glyph" aria-hidden="true"><use href="#i-gov"/></svg>
                         {% tr 'Government Schemes' %}
                     </a>
 
-                    <a href="{% url 'chatbot:chat' %}">
+                    <a href="{% url 'chatbot:chat' %}"><svg class="glyph" aria-hidden="true"><use href="#i-chat"/></svg>
                         {% tr 'AI Assistant' %}
                     </a>
 
-                    <a href="{% url 'iot:monitor' %}">
+                    <a href="{% url 'iot:monitor' %}"><svg class="glyph" aria-hidden="true"><use href="#i-radio"/></svg>
                         {% tr 'IoT Monitoring' %}
                     </a>
 
-                    <a href="{% url 'dashboard:guide' %}">{% tr 'How to use' %}</a>
+                    <a href="{% url 'dashboard:guide' %}"><svg class="glyph" aria-hidden="true"><use href="#i-book"/></svg>{% tr 'How to use' %}</a>
                 </aside>
             {% endif %}
 

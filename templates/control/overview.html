@@ -1,0 +1,46 @@
+{% extends 'admin/base_site.html' %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<section class="cp hero">
+    <div><small>AGRI SMART AI &nbsp; / &nbsp; ADMINISTRATION</small>
+    <h1>Farm overview</h1>
+    <p>{% now 'l, j F Y' %} · {% now 'H:i' %} IST</p></div>
+    {% if user.is_superuser %}<a class="pill" href="{% url 'control:operations' %}">Field operations &nbsp; →</a>{% endif %}
+</section>
+{% if user.is_superuser %}
+<div class="cp stats">
+    {% for label,count,note,url,icon in metrics %}
+    <a href="{{ url }}"><svg class="ci"><use href="#i-{{ icon }}"/></svg>
+    {{ label }}<strong>{{ count }}</strong><small>{{ note }}</small></a>
+    {% endfor %}
+</div>
+<div class="cp split">
+    {% include 'control/chart.html' %}
+    <section>
+        <h2>Needs attention <a href="{% url 'control:iot_iotalert_changelist' %}?resolved__exact=0&device__demo__exact=0">View all →</a></h2>
+        {% for alert in alerts %}
+        <a class="line" href="{% url 'control:iot_iotalert_change' alert.pk %}"><span><b>{{ alert.field }} · {{ alert.topic|capfirst }}</b><small>{{ alert.message }}</small></span><mark>{{ alert.severity }}</mark></a>
+        {% empty %}<p class="empty">No open alerts from live devices.</p>{% endfor %}
+        <a class="line" href="{% url 'control:dashboard_contactmessage_changelist' %}">Contact inbox <b>{{ contact_count }} messages →</b></a>
+        <a class="line" href="{% url 'control:schemes_scheme_changelist' %}">Published guides in date <b>{{ guides }} →</b></a>
+    </section>
+    <section>
+        <h2>Latest device reports <a href="{% url 'control:iot_device_changelist' %}">All devices →</a></h2>
+        {% for device in devices %}
+        <a class="line" href="{% url 'control:iot_device_change' device.pk %}"><b>{{ device }}</b>{{ device.farm }} <small>{{ device.last_seen|default:"Awaiting upload" }}</small></a>
+        {% empty %}<p class="empty">No live devices registered. {{ demo_count }} demo devices excluded.</p>{% endfor %}
+    </section>
+    <section>
+        <h2>Recent admin activity <a href="{% url 'control:admin_logentry_changelist' %}">Full log →</a></h2>
+        {% for event in activity %}<div class="line"><span>{{ event }}<small>{{ event.user }} · {{ event.action_time|timesince }} ago</small></span></div>
+        {% empty %}<p class="empty">Changes made through the admin forms will appear here.</p>{% endfor %}
+    </section>
+</div>
+{% else %}
+<div class="cp"><section><h2>Your workspace</h2>
+{% for label,url,icon in control_links %}{% if not forloop.first %}<a class="line" href="{{ url }}">{{ label }} →</a>{% endif %}{% endfor %}
+{% if control_links|length == 1 %}Ask an administrator to assign your permissions.{% endif %}
+</section></div>
+{% endif %}
+{% endblock %}
