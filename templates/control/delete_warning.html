@@ -1,0 +1,21 @@
+{% if not protected and not perms_lacking %}
+<div class="removal-note" role="note">
+    <strong>Permanent deletion</strong>
+    <p>Check the records listed below before confirming. There is no undo.</p>
+    {% if opts.model_name == 'user' %}
+        <p>Deleting an account also removes its profile, farms, attached devices, history, expenses and recommendations. To block sign-in while keeping records, clear the account’s Active checkbox instead.</p>
+    {% elif opts.model_name == 'farm' %}
+        <p>Devices currently on this farm will lose their entire history, including earlier placements. Readings from devices moved elsewhere lose their link to this farm.</p>
+    {% elif opts.model_name == 'device' %}
+        <p>Stop the physical device first. Its upload key will stop working and all readings and alerts for this device will be removed.</p>
+    {% elif opts.model_name == 'farmerprofile' %}
+        <p>The account and its farms remain. The profile can be recreated when the farmer opens Profile.</p>
+    {% elif opts.model_name == 'iotreading' %}
+        <p>This changes chart totals and exports. Previously raised alerts and saved recommendations remain.</p>
+    {% elif opts.model_name == 'scheme' %}
+        <p>A future import can recreate a deleted guide. To hide it while keeping its reference, clear Published.</p>
+    {% elif opts.model_name == 'logentry' %}
+        <p>This removes audit history. Django records the deletion as a new event.</p>
+    {% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,12 @@
+<section>
+<h2>Live sensor activity <span class="period"><a href="?days=7" {% if days == 7 %}class="selected"{% endif %}>7 days</a><a href="?days=30" {% if days == 30 %}class="selected"{% endif %}>30 days</a></span></h2>
+<p><b>{{ samples }} readings</b> · {{ runtime }} min of reported pump time</p>
+<div class="bars">
+{% for bar in bars %}
+<div title="{{ bar.date }} · {{ bar.count }} readings · {{ bar.minutes }} min" data-count="{{ bar.count }}"><i></i>
+{% if days == 7 or forloop.counter|divisibleby:5 %}<small>{{ bar.date|date:"j" }}</small>{% endif %}</div>
+{% endfor %}
+{% if not samples %}<span>No live samples in this period</span>{% endif %}
+</div>
+<small>{{ bars.0.date|date:"j M" }} – {% now 'j M' %} · IST · Demo readings excluded</small>
+</section>

@@ -1,1 +1,56 @@
-{% extends 'base.html' %}{% load agri_i18n %}{% block content %}<div class="weather-page"><div class="weather-top"><div><h1>{{ weather.icon }} {% tr 'Farm Weather' %}</h1><p class="muted">{% tr 'Real-time conditions to support your farm planning decisions.' %}</p></div><span class="tag {% if weather.source == 'live' %}tag-live{% endif %}">{{ weather.source|title|local_text }} {% tr 'data' %}</span></div><section class="panel weather-search-bar"><form method="get"><label for="location">{% tr 'Search location' %}</label><div class="weather-search-row"><input id="location" name="location" value="{{ weather.location }}" placeholder="{% tr 'Enter city or district name' %}"><button class="primary">{% tr '🔍 Update' %}</button></div></form></section><div class="weather-main-card"><div class="weather-current"><div class="weather-icon-big">{{ weather.icon }}</div><div class="weather-temp-block"><span class="weather-temp">{{ weather.temperature }}°</span><span class="weather-unit">{% tr 'C' %}</span></div><div class="weather-condition-block"><h2>{{ weather.condition|local_text }}</h2><p class="weather-location-label">📍 {{ weather.location|local_text }}</p><p class="weather-feels">{% tr 'Feels like' %} {{ weather.feels_like }}{% tr '°C' %}</p></div></div><div class="weather-detail-grid"><div class="weather-detail-item"><span class="weather-detail-icon">💧</span><span class="weather-detail-value">{{ weather.humidity }}%</span><span class="weather-detail-label">{% tr 'Humidity' %}</span></div><div class="weather-detail-item"><span class="weather-detail-icon">🌧️</span><span class="weather-detail-value">{{ weather.rainfall }} {% tr 'mm' %}</span><span class="weather-detail-label">{% tr 'Rainfall' %}</span></div><div class="weather-detail-item"><span class="weather-detail-icon">💨</span><span class="weather-detail-value">{{ weather.wind_speed }} {% tr 'km/h' %}</span><span class="weather-detail-label">{% tr 'Wind' %} {{ weather.wind_dir|local_text }}</span></div><div class="weather-detail-item"><span class="weather-detail-icon">🌡️</span><span class="weather-detail-value">{{ weather.pressure }} {% tr 'hPa' %}</span><span class="weather-detail-label">{% tr 'Pressure' %}</span></div><div class="weather-detail-item"><span class="weather-detail-icon">👁️</span><span class="weather-detail-value">{{ weather.visibility }} {% tr 'km' %}</span><span class="weather-detail-label">{% tr 'Visibility' %}</span></div><div class="weather-detail-item"><span class="weather-detail-icon">☁️</span><span class="weather-detail-value">{{ weather.clouds }}%</span><span class="weather-detail-label">{% tr 'Cloud cover' %}</span></div></div></div><div class="weather-sun-strip"><div class="weather-sun-item"><span>🌅</span><div><small>{% tr 'Sunrise' %}</small><strong>{{ weather.sunrise }}</strong></div></div><div class="weather-sun-item"><span>🌇</span><div><small>{% tr 'Sunset' %}</small><strong>{{ weather.sunset }}</strong></div></div></div>{% if weather.forecast %}<section class="panel"><h2>{% tr '📅 3-Day Forecast' %}</h2><div class="weather-forecast-grid">{% for day in weather.forecast %}<div class="weather-forecast-card"><div class="forecast-day">{{ day.day }}</div><div class="forecast-icon">{{ day.icon }}</div><div class="forecast-temps"><span class="forecast-high">{{ day.temp_high }}°</span><span class="forecast-low">{{ day.temp_low }}°</span></div><div class="forecast-condition">{{ day.condition|local_text }}</div><div class="forecast-details"><span>💧 {{ day.humidity }}%</span><span>💨 {{ day.wind }} {% tr 'km/h' %}</span><span>🌧️ {{ day.rain_chance }}%</span></div></div>{% endfor %}</div></section>{% endif %}<section class="panel"><h2>{% tr '⚠️ Farm Weather Alerts' %}</h2>{% for alert in weather.alerts %}<p class="notice weather-alert">{{ alert|local_text }}</p>{% empty %}<p class="weather-all-clear">{% tr '✅ No weather alerts — conditions are favorable for farming activities.' %}</p>{% endfor %}{% if weather.source == 'live' %}<p class="notice notice-success">{% tr '✅ Live data enabled with your OpenWeather API key.' %}</p>{% else %}<p class="notice notice-warning">{% tr '⚠️ Demo data in use. Add your OpenWeather API key to' %} <code>.env</code> {% tr 'to get live data.' %}</p>{% endif %}</section></div>{% endblock %}
+{% extends 'base.html' %}
+{% load agri_i18n %}
+{% block title %}{% tr 'Farm Weather' %} · {% tr 'AGRI SMART AI' %}{% endblock %}
+{% block content %}
+<div class="climate">
+    <div class="climate-head">
+        <h1>{% tr 'Farm Weather' %}</h1>
+        <form method="get" class="field">
+            <input required type="search" name="location" value="{{ weather.location }}" aria-label="{% tr 'Search location' %}" placeholder="{% tr 'Enter city or district name' %}">
+            <button class="primary">{% if site_language == 'hi' %}खोजें{% else %}Search{% endif %}</button>
+        </form>
+    </div>
+    <section class="sky" data-condition="{{ weather.condition|lower }}">
+        <div class="sky-art" aria-hidden="true"><div class="orb"></div><div class="billow"></div><div class="billow far"></div><div class="drops"></div></div>
+        <div class="sky-copy">
+            <span class="source {% if weather.source == 'live' %}online{% endif %}">{{ weather.source|title|local_text }} {% tr 'data' %}</span>
+            <h2>{{ weather.location|local_text }}</h2>
+            <strong>{{ weather.temperature }}°<sup>{% tr 'C' %}</sup></strong>
+            <p>{{ weather.condition|local_text }} · {% tr 'Feels like' %} {{ weather.feels_like }}{% tr '°C' %}</p>
+        </div>
+        <div class="daylight"><svg class="glyph" aria-hidden="true"><use href="#i-sun"/></svg> {% tr 'Sunrise' %} <b>{{ weather.sunrise }}</b><span></span>{% tr 'Sunset' %} <b>{{ weather.sunset }}</b></div>
+    </section>
+    <div class="conditions">
+        <div><svg class="glyph" aria-hidden="true"><use href="#i-water"/></svg><span>{% tr 'Humidity' %}</span><strong>{{ weather.humidity }}%</strong></div>
+        <div><svg class="glyph" aria-hidden="true"><use href="#i-rain"/></svg><span>{% tr 'Rainfall' %}</span><strong>{{ weather.rainfall }} <small>{% tr 'mm' %}</small></strong></div>
+        <div><svg class="glyph" aria-hidden="true"><use href="#i-wind"/></svg><span>{% tr 'Wind' %} {{ weather.wind_dir|local_text }}</span><strong>{{ weather.wind_speed }} <small>{% tr 'km/h' %}</small></strong></div>
+        <div><svg class="glyph" aria-hidden="true"><use href="#i-gauge"/></svg><span>{% tr 'Pressure' %}</span><strong>{{ weather.pressure }} <small>{% tr 'hPa' %}</small></strong></div>
+        <div><svg class="glyph" aria-hidden="true"><use href="#i-eye"/></svg><span>{% tr 'Visibility' %}</span><strong>{{ weather.visibility }} <small>{% tr 'km' %}</small></strong></div>
+        <div><svg class="glyph" aria-hidden="true"><use href="#i-cloud"/></svg><span>{% tr 'Cloud cover' %}</span><strong>{{ weather.clouds }}%</strong></div>
+    </div>
+    <div class="outlook">
+        <section class="panel">
+            <h2>{% if site_language == 'hi' %}तीन दिन का पूर्वानुमान{% else %}3-day forecast{% endif %}</h2>
+            {% for day in weather.forecast %}
+            <div class="day">
+                <div><b>{{ day.day }}</b><small>{{ day.condition|local_text }}</small></div>
+                <span aria-hidden="true">{{ day.icon }}</span>
+                <b>{{ day.temp_high }}° <span>{{ day.temp_low }}°</span></b>
+                <small><svg class="glyph" aria-hidden="true"><use href="#i-rain"/></svg> {{ day.rain_chance }}% <svg class="glyph" aria-hidden="true"><use href="#i-wind"/></svg> {{ day.wind }} {% tr 'km/h' %} <svg class="glyph" aria-hidden="true"><use href="#i-water"/></svg> {{ day.humidity }}%</small>
+            </div>
+            {% empty %}
+            <p class="muted">{% if site_language == 'hi' %}इस स्थान का पूर्वानुमान अभी उपलब्ध नहीं है।{% else %}Forecast unavailable for this location.{% endif %}</p>
+            {% endfor %}
+        </section>
+        <section class="panel">
+            <h2>{% if site_language == 'hi' %}खेत के मौसम की चेतावनियाँ{% else %}Farm weather alerts{% endif %}</h2>
+            {% if weather.source == 'live' %}
+                {% for alert in weather.alerts %}<p class="notice">{{ alert|local_text }}</p>
+                {% empty %}<p class="quiet">{% if site_language == 'hi' %}अभी कोई चेतावनी नहीं है।{% else %}No active weather alerts.{% endif %}</p>{% endfor %}
+            {% else %}
+                <p class="notice">{% if site_language == 'hi' %}ये नमूना आँकड़े हैं। ताज़ा मौसम के लिए स्थान और मौसम सेवा का कनेक्शन जाँचें।{% else %}Showing sample conditions. Check the location and weather service connection for live updates.{% endif %}</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

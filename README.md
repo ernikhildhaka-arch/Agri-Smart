@@ -4,6 +4,7 @@ Agri Smart AI is a Django application for farmers in India. Farmers can manage f
 
 | Start here | Sections |
 | --- | --- |
+| Administer the platform | [Staff control panel](#staff-control-panel) · [Delete records](#delete-records-in-the-control-panel) · [Effects on related records](#moving-and-deleting-records) |
 | Run the app | [Quick start](#run-locally-on-windows) · [Government schemes](#find-government-schemes) · [IoT demo](#try-the-field-dashboard) · [Hardware](#field-hardware) |
 | Understand the design | [Architecture](#system-architecture) · [Folder structure](#folder-structure) · [Database](#database-design) · [All eleven apps](#application-and-route-reference) |
 | Follow a workflow | [Browser and language](#browser-and-language-design) · [Device API](#device-api-and-data-flow) · [Monitoring](#monitoring-and-alerts) · [Model training](#crop-recommendations-and-leaf-screening) · [Scheme updates](#scheme-search-and-update-design) |
@@ -70,6 +71,7 @@ flowchart TB
     Relay["Pump relay"]
 
     subgraph App["Django application"]
+        Staff["Staff control panel"]
         Web["Web views and templates"]
         API["Device upload API"]
         Farm["Farm records, advice and reports"]
@@ -82,6 +84,8 @@ flowchart TB
     end
 
     Browser <-->|Session| Web
+    Browser <-->|Staff session and permissions| Staff
+    Staff <-->|Management and reports| DB
     Node -->|Local control| Relay
     Node -->|JSON| API
     Rover -->|JSON| API
@@ -139,6 +143,9 @@ The scheme catalogue and public contact inbox are independent tables. Django als
 | [IoTAlert](apps/iot/models.py) | Device, field, topic, severity, message, creation time and resolution flag | Resolution retains the row. Monitoring displays unresolved alerts for the current field. |
 | [Scheme](apps/schemes/models.py) | Optional unique reference, state, category, bilingual content, links, review date, closing date and publication flag | Shared by all users. The state and category form a combined index. |
 | [ContactMessage](apps/dashboard/models.py) | Name, email, optional subject, message and receipt time | Stored for staff review, independent of account registration. |
+| [Bulletin](apps/dashboard/models.py) | English and optional Hindi content, state, publication flag and expiry date | Published notices appear through their expiry day, nationwide or in the selected state. |
+| [MarketPrice](apps/dashboard/models.py) | Market, state, crop, date, rupees per quintal, source URL and publication flag | One quote per market, state, crop and date. Staff enter these quotes manually. |
+| Django LogEntry | Acting user, timestamp, action, object label and ID | Admin changes and deletions create events. An event cannot restore deleted data. |
 
 ### Moving and deleting records
 
@@ -182,6 +189,8 @@ sequenceDiagram
 | [Language middleware](apps/dashboard/language.py) | Reads the session preference, falls back to the language cookie and activates English or Hindi for the request. |
 | [Template tags](apps/dashboard/templatetags/agri_i18n.py) and [context processor](apps/dashboard/context_processors.py) | Make translations and the selected language available to page templates. |
 | [Stylesheets](static/css/) | `app.css` provides the shared layout. `field.css` and `schemes.css` cover monitoring and the directory. |
+| [Farmer portal](static/js/portal.js) | [Portal styles](static/css/portal.css) provide the responsive menu, field photography, animated weather scene and pointer-based 3D effects. Reduced-motion preferences disable motion effects. |
+| [Admin interface](static/js/control.js) | [Control panel styles](static/css/control.css) support the admin theme switch, navigation rail, activity charts, tables and deletion screens. |
 | [Dashboard charts](static/js/dashboard-charts.js) | Reads aggregate data embedded by Django and draws expense charts on HTML canvases. |
 | [Monitoring refresh](static/js/field.js) | Fetches the monitoring page, replaces zone cards, preserves open controls and checks for new alerts. A failed refresh marks the last known values. |
 | [Field configuration](static/js/field-config.js) | Builds a private FieldNode configuration in the browser using registration values and selected sensor options. Wi-Fi and server placeholders still need local values. |
@@ -192,6 +201,51 @@ The language switch posts to `/language/toggle/`, saves the choice in the sessio
 Hindi PDFs use HarfBuzz and an installed Devanagari font. Windows uses Nirmala UI. Set `HINDI_FONT` to a suitable TrueType font on other systems. Add new shared labels to [hi.json](apps/dashboard/hi.json) and run `python manage.py test apps.dashboard` to check coverage.
 
 ## Application and route reference
+
+### Staff control panel
+
+Open [the control panel](http://127.0.0.1:8000/control-panel/) with an active Django staff account. Use **Change password** after receiving a new login. Credentials belong to the local database and are excluded from source control. For a fresh installation run `python manage.py migrate` and `python manage.py createsuperuser`.
+
+- **Overview and reports** show real device activity for seven or thirty days. Download daily counts and reported pump minutes as CSV. Demo readings are excluded.
+- **Field operations** shows the latest reading at each device's current placement. Select a farm to check local weather. Use the map link for fields that have coordinates. Device registration and key rotation stay in the owner's IoT workflow.
+- **AI & datasets** checks local files and runs an evaluation on the bundled dataset. Publishing a model remains a separate training command.
+- **Notices and market prices** are drafts until published. A notice with no state goes to everyone. Dated market prices include a source link. Match state names to farmer profiles. The dashboard shows the six most recent matching price records.
+- **Access** uses Django staff status and model permissions. Superusers manage accounts, groups, aggregate pages and CSV exports. Grant staff only the permissions needed for their work. Model permissions cover all records in that model. The original [Django admin](http://127.0.0.1:8000/admin/) remains available.
+
+The [admin implementation](apps/dashboard/control.py) uses a separate Django AdminSite. Staff can open **Control panel** from the farmer sidebar. Its navigation shows the sections available to the signed-in account.
+
+| Workspace | How to use it |
+| --- | --- |
+| [Accounts](http://127.0.0.1:8000/control-panel/auth/user/) and [Farmer profiles](http://127.0.0.1:8000/control-panel/accounts/farmerprofile/) | Manage sign-in, active status and staff permissions under Accounts. Use Farmer profiles for state, district, phone and category. |
+| [Field operations](http://127.0.0.1:8000/control-panel/operations/) | Filter devices by farm, inspect the last report and check weather. **Refresh now** reloads the readings. Open a reading to inspect the saved soil or rover data. |
+| [AI and datasets](http://127.0.0.1:8000/control-panel/models/) | Inspect local file availability, service configuration and prediction counts. Evaluation does not replace a deployed model. |
+| [Reports](http://127.0.0.1:8000/control-panel/reports/) | Compare the top five crops and states, period expenses and sensor activity. The downloadable report contains daily activity totals. |
+| [Schemes](http://127.0.0.1:8000/control-panel/schemes/scheme/), [Notices](http://127.0.0.1:8000/control-panel/dashboard/bulletin/) and [Market prices](http://127.0.0.1:8000/control-panel/dashboard/marketprice/) | Review content, dates and sources before publishing. Clear **Published** to withdraw an item while retaining it. |
+| [Contact inbox](http://127.0.0.1:8000/control-panel/dashboard/contactmessage/) and [Activity log](http://127.0.0.1:8000/control-panel/admin/logentry/) | Review messages and admin events. The log tracks administrative changes, not every farmer action or sensor upload. |
+
+### Delete records in the control panel
+
+**Deletion is permanent.** Back up the database before large removals. Stop any physical equipment concerned before deleting its device, farm or owner. Removing a database record does not send a motor stop command.
+
+1. Open the relevant list. Choose **Accounts** to remove a login or **Farms** to remove one field. Search for the owner and verify the record.
+2. For one item, choose **Delete** beside its name. For several items, tick their checkboxes, choose **Delete selected** from the action menu and select **Go**.
+3. Review the summary, record names and related items on the confirmation page. For a large selection, check the counts even when the displayed list is shortened.
+4. Choose **No, take me back** to cancel or **Yes, I’m sure** to permanently delete the selection. Opening a confirmation page leaves the database unchanged.
+
+The control panel supports deletion across all its record lists. Superusers can remove other accounts, groups, sensor history, predictions, contact messages and activity entries. Staff with delegated permissions need delete access to the target and the affected related records. If a required permission is missing, Django blocks the operation. Both admin sites protect the signed-in account. Including it in a bulk selection blocks the whole batch.
+
+| Selected record | Effect |
+| --- | --- |
+| Account | Deletes the profile, owned farms, attached devices and history, expenses, recommendations and admin events attributed to that account. To suspend access while keeping data, clear **Active** instead. |
+| Farmer profile | Removes the profile fields only. Opening Profile can create a new blank profile for the same login. |
+| Farm or device | Review [placement and deletion rules](#moving-and-deleting-records), especially if a device has changed fields. |
+| Sensor reading | Removes that sample and its embedded scan or soil details. Charts and exports reflect the change. Existing alerts, device last-contact time and saved recommendations remain. |
+| Alert | Removes the event. A later reading can trigger another alert. Resolving an alert preserves its history. |
+| Scheme | A subsequent feed import can recreate a deleted reference. Unpublish it to preserve the reference. |
+| Group | Removes the group and its permission assignments. Member accounts remain. |
+| Activity entry | Removes that historical event. Django records the deletion as a new event. |
+
+### Farmer routes
 
 [config/urls.py](config/urls.py) mounts all eleven Django apps. An ID written as `<pk>` is a database primary key. The device upload path uses a separate public `device_id`. Browser forms use session authentication and CSRF protection. Registration, login and public pages are accessible before sign-in.
 
@@ -568,10 +622,11 @@ Agri-Smart/
 │   │   └── migrations/
 │   ├── dashboard/
 │   │   ├── admin.py, forms.py, models.py, urls.py, views.py
+│   │   ├── control.py                   Staff site, permissions, reports and deletion
 │   │   ├── reports.py                   PDF generation
 │   │   ├── context_processors.py, language.py, hi.json
 │   │   ├── templatetags/agri_i18n.py
-│   │   ├── test_language.py
+│   │   ├── test_language.py, test_control.py
 │   │   └── migrations/
 │   ├── expenses/
 │   │   ├── forms.py, models.py, urls.py, views.py
@@ -605,6 +660,10 @@ Agri-Smart/
 │       └── services.py, urls.py, views.py
 ├── templates/
 │   ├── base.html                        Navigation, language switch and page blocks
+│   ├── admin/base_site.html             Staff theme and permission-aware navigation
+│   ├── control/
+│   │   ├── overview.html, chart.html, operations.html, reports.html, models.html
+│   │   └── delete.html, delete_selected.html, delete_warning.html
 │   ├── public/                          landing, about, contact, guide and legal
 │   ├── registration/login.html
 │   ├── accounts/                        register and profile
@@ -618,11 +677,12 @@ Agri-Smart/
 │   ├── schemes/list.html
 │   ├── weather/overview.html
 │   ├── chatbot/chat.html
-│   └── partials/                        form, confirm_delete and fertility
+│   └── partials/                        form, confirm_delete, fertility and icons
 ├── static/
-│   ├── css/                             app.css, field.css, schemes.css
+│   ├── images/fields.jpg                Local field photograph
+│   ├── css/                             app.css, field.css, schemes.css, portal.css, control.css
 │   └── js/                              dashboard-charts.js, field.js,
-│                                        field-config.js, hindi-validation.js
+│                                        field-config.js, hindi-validation.js, portal.js, control.js
 ├── firmware/
 │   ├── FieldNode/
 │   │   ├── FieldNode.ino                Sensor polling, relay logic and upload queue
@@ -673,6 +733,6 @@ The default crop dataset filename is spelled `crop_remmendation_dataset.csv` in 
 
 After setup, the migration plan should show no pending operations. The automated tests cover telemetry, device access, demo separation, rover scans, crop forms, model training, language switching, location matching and scheme imports. Hardware behaviour and field accuracy require separate validation.
 
-For a focused check, run `python manage.py test apps.iot apps.schemes apps.dashboard` in the active virtual environment. The [C++ protocol tests](firmware/tests/protocols.cpp) run separately with a host C++11 compiler. They exercise sensor message decoding without an ESP32.
+Run `python manage.py test apps.dashboard.test_control` to check admin access, publication, exports, single and bulk deletion, related records and self-deletion protection in a temporary test database. The [C++ protocol tests](firmware/tests/protocols.cpp) run separately with a host C++11 compiler. They exercise sensor message decoding without an ESP32.
 
 [Back to overview](#agri-smart-ai)

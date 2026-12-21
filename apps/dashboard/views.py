@@ -50,11 +50,21 @@ def guide(request):
 
 @login_required
 def home(request):
+    from django.db.models import Q
+    from django.utils import timezone
+    from .models import Bulletin, MarketPrice
+    state = getattr(getattr(request.user, 'farmer_profile', None), 'state', '')
+    today = timezone.localdate()
+    notices = Bulletin.objects.filter(Q(state='') | Q(state__iexact=state),
+                                      published=True, expires__gte=today).order_by('-pk')
+    prices = MarketPrice.objects.filter(published=True, date__lte=today)
+    if state:
+        prices = prices.filter(state__iexact=state)
     farms=Farm.objects.filter(owner=request.user); expenses=Expense.objects.filter(farmer=request.user); recent=expenses[:5]; latest=Recommendation.objects.filter(farmer=request.user).first()
     category_rows = expenses.values('category').annotate(total=Sum('amount')).order_by('category')
     month_rows = expenses.annotate(month=TruncMonth('date')).values('month').annotate(total=Sum('amount')).order_by('month')
     chart_data = {'category': {'labels': [display(row['category'].title()) for row in category_rows], 'values': [float(row['total']) for row in category_rows]}, 'monthly': {'labels': [date_format(row['month'], 'M Y') for row in month_rows], 'values': [float(row['total']) for row in month_rows]}}
-    return render(request,'dashboard/home.html',{'farm_count':farms.count(),'land_area':farms.aggregate(v=Sum('area_acres'))['v'] or 0,'recent_expenses':recent,'expense_total':expenses.aggregate(v=Sum('amount'))['v'] or 0,'latest':latest,'season':'Kharif / Rabi — set recommendations per local conditions','chart_data':json.dumps(chart_data)})
+    return render(request,'dashboard/home.html',{'notices': notices, 'prices': prices[:6], 'farm_count':farms.count(),'land_area':farms.aggregate(v=Sum('area_acres'))['v'] or 0,'recent_expenses':recent,'expense_total':expenses.aggregate(v=Sum('amount'))['v'] or 0,'latest':latest,'season':'Kharif / Rabi — set recommendations per local conditions','chart_data':json.dumps(chart_data)})
 
 @login_required
 def download_report(request):
